@@ -1,0 +1,611 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171323">
+<title>Warkop Akhir Bulan</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#171323;
+  color:#f8e8cb;
+  font-family:system-ui,sans-serif;
+}
+button{font:inherit;cursor:pointer}
+.game{max-width:520px;margin:auto;min-height:100vh;background:#211a29;overflow:hidden}
+header{
+  position:sticky;top:0;z-index:5;
+  display:flex;justify-content:space-around;align-items:center;
+  padding:12px 8px;background:#171323;
+  border-bottom:1px solid #806448;
+}
+.stat{text-align:center;font-size:11px;color:#c9b99e}
+.stat strong{display:block;font-size:16px;color:#ffe5ae}
+.scene{
+  height:300px;position:relative;overflow:hidden;
+  background:linear-gradient(#292b48,#66516a 55%,#292537);
+  border-bottom:5px solid #8b6448;
+}
+.scene:before{
+  content:"";position:absolute;bottom:0;width:100%;height:100px;
+  background:linear-gradient(165deg,transparent 30%,#292638 31%);
+}
+.skyline{
+  position:absolute;bottom:80px;width:100%;height:100px;
+  background:repeating-linear-gradient(90deg,#262638 0 48px,#343044 49px 54px);
+  clip-path:polygon(0 30%,15% 30%,15% 0,30% 20%,30% 35%,50% 0,70% 25%,70% 10%,100% 30%,100% 100%,0 100%);
+}
+.lamp{
+  position:absolute;top:35px;left:50%;width:12px;height:60px;
+  border-left:2px solid #e6bd78;
+}
+.lamp:after{
+  content:"";position:absolute;bottom:0;left:-11px;
+  width:23px;height:25px;border-radius:50%;
+  background:#ffdc8a;box-shadow:0 0 45px 15px #f6c76d;
+}
+.sign{
+  position:absolute;top:95px;left:5%;right:5%;
+  padding:9px;text-align:center;background:#68402e;
+  border:3px solid #b88a54;border-radius:5px;
+  font-weight:bold;letter-spacing:3px;font-size:18px;
+}
+.counter{
+  position:absolute;bottom:0;width:100%;height:45px;
+  background:#79523a;border-top:7px solid #b58a5e;
+}
+.scene-info{
+  position:absolute;bottom:55px;left:12px;
+  font-size:12px;text-shadow:1px 2px 3px black;
+}
+.cat{position:absolute;bottom:39px;right:25px;font-size:35px}
+.story{
+  margin:12px;padding:14px;background:#171323;
+  border:2px solid #76628e;border-radius:15px;
+  font-style:italic;line-height:1.6;font-size:13px;
+}
+.panel{padding:12px}
+.panel-title{
+  font-weight:bold;font-size:16px;margin:4px 0 12px;
+  color:#ffdda5;
+}
+.customer{
+  background:#f6e6c8;color:#39291f;
+  border-radius:13px;padding:12px;
+  display:flex;gap:12px;align-items:center;
+}
+.avatar{font-size:35px}
+.customer small{color:#80624b}
+.order{font-size:16px;font-weight:bold}
+.products,.items,.upgrades{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:9px;
+}
+.item{
+  background:#f5e7cc;color:#3d2c22;
+  border:2px solid #b58a5b;border-radius:12px;
+  padding:10px 4px;text-align:center;min-height:95px;
+}
+.item:active{transform:scale(.96)}
+.item .emoji{font-size:29px;display:block}
+.item strong{display:block;font-size:12px}
+.item small{font-size:10px;color:#765a43}
+.item:disabled{opacity:.4;cursor:not-allowed}
+.bar{
+  background:#443344;height:9px;border-radius:10px;overflow:hidden;
+  margin-top:6px;
+}
+.fill{height:100%;background:#d6a95e;width:0%}
+.card{
+  background:#302536;padding:12px;border:1px solid #70553e;
+  border-radius:12px;margin-bottom:10px;
+}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.action{
+  background:#a36c37;color:white;border:0;border-radius:10px;
+  padding:11px;width:100%;font-weight:bold;margin-top:8px;
+}
+.action:disabled{opacity:.4}
+.secondary{background:#534357}
+.tabs{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:#171323;position:sticky;bottom:0;z-index:5;
+  border-top:1px solid #765b46;
+}
+.tab{
+  border:0;background:transparent;color:#c8b69e;
+  padding:12px 2px;font-size:11px;
+}
+.tab.active{color:#ffd48b;background:#35283a}
+.page{display:none;padding-bottom:20px}
+.page.active{display:block}
+.log{
+  font-size:12px;line-height:1.8;max-height:150px;
+  overflow:auto;color:#d4c4a9;
+}
+.notice{
+  position:fixed;bottom:75px;left:50%;transform:translateX(-50%);
+  background:#f3dfb9;color:#30241e;padding:12px 18px;
+  border-radius:12px;display:none;z-index:10;
+  width:max-content;max-width:90%;font-size:13px;
+}
+</style>
+</head>
+
+<body>
+<div class="game">
+
+<header>
+ <div class="stat">🕒 WAKTU<strong id="clock">07:00</strong></div>
+ <div class="stat">💰 UANG<strong id="money">Rp100.000</strong></div>
+ <div class="stat">📅 HARI<strong id="day">1</strong></div>
+</header>
+
+<div class="scene">
+ <div class="skyline"></div>
+ <div class="sign">☕ WARKOP KAMPUS</div>
+ <div class="lamp"></div>
+ <div class="scene-info">
+   <span id="weather">🌙 Suasana malam</span><br>
+   <span id="customers">Pelanggan: 0</span>
+ </div>
+ <div class="cat">🐈</div>
+ <div class="counter"></div>
+</div>
+
+<div class="story" id="story">
+Kamu adalah mahasiswa perantauan. Semester baru sebentar lagi dimulai,
+tetapi uang UKT belum terkumpul. Dengan modal seadanya, kamu memutuskan
+membuka warkop kecil dekat kampus.
+</div>
+
+<!-- HALAMAN WARUNG -->
+<section class="page active" id="warung">
+ <div class="panel">
+  <div class="panel-title">👨‍🍳 Pelanggan</div>
+  <div class="customer">
+   <div class="avatar" id="avatar">🧑‍🎓</div>
+   <div>
+    <small id="customerType">Mahasiswa</small>
+    <div class="order" id="order">Belum ada pesanan</div>
+    <small id="customerNote">Tunggu pelanggan datang.</small>
+   </div>
+  </div>
+
+  <div class="panel-title" style="margin-top:18px">🥤 Pilih produk</div>
+  <div class="products" id="products"></div>
+
+  <div class="card" style="margin-top:15px">
+   <div class="row">
+    <strong>🔥 Peralatan memasak</strong>
+    <span id="stoveInfo">Kompor Lv.1</span>
+   </div>
+   <div class="row">
+    <span>Air panas</span><strong id="waterInfo">100%</strong>
+   </div>
+   <div class="bar"><div class="fill" id="waterBar"></div></div>
+   <button class="action secondary" onclick="refillWater()">♨️ Isi ulang termos</button>
+  </div>
+
+  <div class="card">
+   <div class="row">
+    <strong>⏰ Operasional warung</strong>
+    <span id="status">Buka</span>
+   </div>
+   <button class="action" onclick="nextTime()">Lanjutkan waktu ⏩</button>
+   <button class="action secondary" onclick="closeDay()">Tutup warung & istirahat</button>
+  </div>
+ </div>
+</section>
+
+<!-- HALAMAN STOK -->
+<section class="page" id="stok">
+ <div class="panel">
+  <div class="panel-title">📦 Persediaan bahan</div>
+  <div class="items" id="inventory"></div>
+  <div class="card" style="margin-top:15px">
+   <strong>🛒 Toko bahan baku</strong>
+   <p style="font-size:12px;color:#c9b99e">Beli bahan untuk menambah stok dagangan.</p>
+   <div id="shop"></div>
+  </div>
+ </div>
+</section>
+
+<!-- HALAMAN UPGRADE -->
+<section class="page" id="upgrade">
+ <div class="panel">
+  <div class="panel-title">🔧 Upgrade Warkop</div>
+  <div id="upgradeList"></div>
+ </div>
+</section>
+
+<!-- HALAMAN KEUANGAN -->
+<section class="page" id="keuangan">
+ <div class="panel">
+  <div class="panel-title">🎓 Keuangan Mahasiswa</div>
+  <div class="card">
+   <small>Target pembayaran UKT</small>
+   <h2 id="tuitionText">Rp0 / Rp3.500.000</h2>
+   <div class="bar"><div class="fill" id="tuitionBar"></div></div>
+   <p id="tuitionPercent">0% terkumpul</p>
+   <button class="action" onclick="payTuition()">Bayar UKT 🎓</button>
+  </div>
+  <div class="card">
+   <div class="row"><span>💰 Saldo usaha</span><strong id="balance">Rp0</strong></div>
+   <div class="row"><span>🏦 Tabungan UKT</span><strong id="savings">Rp0</strong></div>
+   <div class="row"><span>📈 Total pendapatan</span><strong id="income">Rp0</strong></div>
+   <div class="row"><span>📉 Total pengeluaran</span><strong id="expense">Rp0</strong></div>
+  </div>
+  <div class="card">
+   <strong>📖 Catatan aktivitas</strong>
+   <div class="log" id="logs"></div>
+  </div>
+  <button class="action secondary" onclick="resetGame()">Mulai permainan baru</button>
+ </div>
+</section>
+
+<nav class="tabs">
+ <button class="tab active" onclick="showPage('warung',this)">☕<br>Warung</button>
+ <button class="tab" onclick="showPage('stok',this)">📦<br>Stok</button>
+ <button class="tab" onclick="showPage('upgrade',this)">🔧<br>Upgrade</button>
+ <button class="tab" onclick="showPage('keuangan',this)">🎓<br>Keuangan</button>
+</nav>
+</div>
+
+<div class="notice" id="notice"></div>
+
+<script>
+const initial={
+ money:100000,
+ savings:0,
+ income:0,
+ expense:0,
+ tuition:3500000,
+ paid:0,
+ day:1,
+ hour:7,
+ minute:0,
+ water:100,
+ open:true,
+ customers:0,
+ served:0,
+ inventory:{
+  coffee:15,sugar:20,milk:10,tea:10,
+  noodle:10,egg:5,ice:10,ginger:5
+ },
+ upgrades:{
+  thermos:1,glass:1,stove:1,tables:1
+ },
+ order:null,
+ logs:["Hari pertama: Warkop kecil resmi dibuka!"],
+};
+let game;
+try{
+ game=JSON.parse(localStorage.getItem("warkopSave"))||structuredClone(initial);
+}catch(e){game=structuredClone(initial)}
+
+const products=[
+ {id:"coffee",name:"Kopi Hitam",emoji:"☕",price:8000,recipe:{coffee:1,sugar:1},water:10},
+ {id:"milk",name:"Kopi Susu",emoji:"🥛",price:12000,recipe:{coffee:1,milk:1,sugar:1},water:10},
+ {id:"tea",name:"Teh Manis",emoji:"🍵",price:7000,recipe:{tea:1,sugar:1},water:10},
+ {id:"icedtea",name:"Es Teh",emoji:"🧊",price:9000,recipe:{tea:1,sugar:1,ice:1},water:5},
+ {id:"noodle",name:"Mi Goreng",emoji:"🍜",price:12000,recipe:{noodle:1},water:15,cook:true},
+ {id:"soup",name:"Mi Kuah",emoji:"🍲",price:12000,recipe:{noodle:1},water:20,cook:true},
+ {id:"egg",name:"Mi Telur",emoji:"🍳",price:16000,recipe:{noodle:1,egg:1},water:20,cook:true},
+ {id:"ginger",name:"Susu Jahe",emoji:"🫖",price:13000,recipe:{milk:1,ginger:1,sugar:1},water:15}
+];
+
+const items={
+ coffee:["Kopi","☕",2500],
+ sugar:["Gula","🧂",1000],
+ milk:["Susu","🥛",3000],
+ tea:["Teh","🍵",2000],
+ noodle:["Mi instan","🍜",3000],
+ egg:["Telur","🥚",2500],
+ ice:["Es batu","🧊",1000],
+ ginger:["Jahe","🫚",2000]
+};
+
+const upgrades=[
+ {id:"thermos",name:"Termos air panas",emoji:"🫖",
+  desc:"Kapasitas air panas bertambah.",
+  costs:[0,30000,75000,150000],max:4},
+ {id:"glass",name:"Gelas & mangkuk",emoji:"🥛",
+  desc:"Menambah kapasitas peralatan minum.",
+  costs:[0,25000,60000,120000],max:4},
+ {id:"stove",name:"Kompor masak",emoji:"🔥",
+  desc:"Memasak lebih cepat dan membuka menu mi.",
+  costs:[0,50000,100000,200000],max:4},
+ {id:"tables",name:"Meja pelanggan",emoji:"🪑",
+  desc:"Menambah jumlah pelanggan yang bisa dilayani.",
+  costs:[0,40000,90000,180000],max:4}
+];
+
+function money(n){
+ return "Rp"+Math.floor(n).toLocaleString("id-ID");
+}
+function save(){
+ localStorage.setItem("warkopSave",JSON.stringify(game));
+}
+function notify(message){
+ const el=document.getElementById("notice");
+ el.textContent=message;
+ el.style.display="block";
+ setTimeout(()=>el.style.display="none",2300);
+}
+function log(message){
+ game.logs.unshift("Hari "+game.day+": "+message);
+ game.logs=game.logs.slice(0,35);
+}
+function showPage(id,button){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ button.classList.add("active");
+ render();
+}
+function newCustomer(){
+ if(!game.open||game.order)return;
+ const p=products.filter(x=>
+   x.id!=="egg"||game.upgrades.stove>=2
+ );
+ const product=p[Math.floor(Math.random()*p.length)];
+ const names=["Mahasiswa","Pengemudi Ojol","Anak Kos","Pegawai","Mahasiswa tingkat akhir"];
+ const faces=["🧑‍🎓","🛵","👨‍🎓","👨‍💼","👩‍🎓"];
+ const index=Math.floor(Math.random()*names.length);
+ game.order={
+  product:product.id,
+  name:names[index],
+  face:faces[index],
+  tip:Math.random()<.25?2000:0
+ };
+ game.customers++;
+ log("Pelanggan datang memesan "+product.name+".");
+}
+function serve(id){
+ if(!game.open){notify("Warung sedang tutup!");return}
+ if(!game.order){notify("Belum ada pelanggan.");return}
+ const product=products.find(x=>x.id===id);
+ if(game.order.product!==id){
+  notify("Pesanan tidak sesuai!");
+  return;
+ }
+ if(product.cook&&game.upgrades.stove<1){
+  notify("Kamu belum memiliki kompor.");
+  return;
+ }
+ for(const key in product.recipe){
+  if(game.inventory[key]<product.recipe[key]){
+   notify("Stok "+items[key][0]+" habis!");
+   return;
+  }
+ }
+ if(game.water<product.water){
+  notify("Air termos tidak cukup. Isi ulang dahulu!");
+  return;
+ }
+ for(const key in product.recipe){
+  game.inventory[key]-=product.recipe[key];
+ }
+ game.water-=product.water;
+ let earnings=product.price+game.order.tip;
+ game.money+=earnings;
+ game.income+=earnings;
+ game.served++;
+ log("Menjual "+product.name+" seharga "+money(earnings)+".");
+ game.order=null;
+ advance(15);
+ notify("Pesanan berhasil! +"+money(earnings));
+ newCustomer();
+ render();
+}
+function advance(minutes){
+ game.minute+=minutes;
+ if(game.minute>=60){
+  game.hour+=Math.floor(game.minute/60);
+  game.minute%=60;
+ }
+ if(game.hour>=23){
+  game.hour=23;
+  game.open=false;
+  log("Waktu operasional berakhir.");
+  game.order=null;
+ }
+}
+function nextTime(){
+ if(!game.open){notify("Warung sudah tutup.");return}
+ advance(30);
+ if(!game.order)newCustomer();
+ render();
+}
+function closeDay(){
+ if(game.open){
+  game.open=false;
+  game.order=null;
+ }
+ const living=15000;
+ if(game.money>=living){
+  game.money-=living;
+  game.expense+=living;
+  log("Biaya makan dan kebutuhan harian "+money(living)+".");
+ }else{
+  log("Uang tidak cukup untuk kebutuhan harian.");
+ }
+ game.day++;
+ game.hour=7;
+ game.minute=0;
+ game.water=100;
+ game.open=true;
+ game.order=null;
+ log("Warung dibuka kembali pada hari baru.");
+ notify("Hari baru dimulai!");
+ render();
+}
+function refillWater(){
+ const capacity=100+(game.upgrades.thermos-1)*100;
+ if(game.water>=capacity){notify("Termos masih penuh.");return}
+ const cost=3000;
+ if(game.money<cost){notify("Uang tidak cukup.");return}
+ game.money-=cost;
+ game.expense+=cost;
+ game.water=capacity;
+ log("Mengisi ulang termos.");
+ notify("Termos sudah penuh.");
+ render();
+}
+function buyStock(id){
+ const item=items[id];
+ const quantity=5;
+ const cost=item[2]*quantity;
+ if(game.money<cost){notify("Uang tidak cukup.");return}
+ game.money-=cost;
+ game.expense+=cost;
+ game.inventory[id]+=quantity;
+ log("Membeli "+quantity+" "+item[0]+".");
+ render();
+}
+function buyUpgrade(id){
+ const up=upgrades.find(x=>x.id===id);
+ const level=game.upgrades[id];
+ if(level>=up.max){notify("Upgrade sudah maksimal.");return}
+ const cost=up.costs[level];
+ if(game.money<cost){notify("Uang tidak cukup.");return}
+ game.money-=cost;
+ game.expense+=cost;
+ game.upgrades[id]++;
+ log("Upgrade "+up.name+" ke level "+game.upgrades[id]+".");
+ notify("Upgrade berhasil!");
+ render();
+}
+function payTuition(){
+ const remaining=game.tuition-game.paid;
+ if(remaining<=0){notify("UKT sudah lunas!");return}
+ if(game.money<remaining){
+  notify("Uang belum cukup untuk melunasi UKT.");
+  return;
+ }
+ game.money-=remaining;
+ game.paid+=remaining;
+ game.savings=game.paid;
+ game.expense+=remaining;
+ log("UKT berhasil dibayar!");
+ notify("SELAMAT! UKT berhasil dilunasi! 🎓");
+ render();
+}
+function resetGame(){
+ if(!confirm("Hapus semua progres dan mulai dari awal?"))return;
+ game=structuredClone(initial);
+ save();
+ render();
+ notify("Permainan dimulai kembali.");
+}
+
+function render(){
+ document.getElementById("money").textContent=money(game.money);
+ document.getElementById("day").textContent=game.day;
+ document.getElementById("clock").textContent=
+  String(game.hour).padStart(2,"0")+":"+
+  String(game.minute).padStart(2,"0");
+ document.getElementById("weather").textContent=
+  game.hour<10?"🌅 Pagi hari":
+  game.hour<15?"☀️ Siang hari":
+  game.hour<18?"🌇 Sore hari":"🌙 Malam hari";
+ document.getElementById("customers").textContent=
+  "Pelanggan dilayani: "+game.served;
+ document.getElementById("status").textContent=
+  game.open?"🟢 Buka":"🔴 Tutup";
+ document.getElementById("waterInfo").textContent=game.water+"%";
+ document.getElementById("waterBar").style.width=
+  Math.min(100,game.water/(100+(game.upgrades.thermos-1)*100)*100)+"%";
+ document.getElementById("stoveInfo").textContent=
+  "Kompor Lv."+game.upgrades.stove;
+
+ const order=game.order;
+ document.getElementById("avatar").textContent=order?order.face:"☕";
+ document.getElementById("customerType").textContent=
+  order?order.name:"Belum ada pelanggan";
+ document.getElementById("order").textContent=order?
+  "Pesanan: "+products.find(p=>p.id===order.product).name:
+  "Belum ada pesanan";
+ document.getElementById("customerNote").textContent=order?
+  "Silakan buat pesanan pelanggan.":"Tunggu pelanggan datang.";
+
+ document.getElementById("products").innerHTML=products.map(p=>{
+  const available=Object.keys(p.recipe).every(k=>
+   game.inventory[k]>=p.recipe[k])&&game.water>=p.water;
+  const locked=p.id==="egg"&&game.upgrades.stove<2;
+  const selected=order&&order.product===p.id;
+  return `<button class="item" onclick="serve('${p.id}')"
+   ${!selected||!game.open||!available||locked?"disabled":""}>
+   <span class="emoji">${p.emoji}</span>
+   <strong>${p.name}</strong>
+   <small>${money(p.price)}</small>
+   ${locked?"<small>Kompor Lv.2</small>":""}
+  </button>`;
+ }).join("");
+
+ document.getElementById("inventory").innerHTML=
+  Object.entries(items).map(([id,v])=>`
+   <div class="item">
+    <span class="emoji">${v[1]}</span>
+    <strong>${v[0]}</strong>
+    <small>Stok: ${game.inventory[id]}</small>
+   </div>`).join("");
+
+ document.getElementById("shop").innerHTML=
+  Object.entries(items).map(([id,v])=>`
+   <div class="row" style="margin:10px 0;font-size:12px">
+    <span>${v[1]} ${v[0]} × 5</span>
+    <button class="action" style="width:auto;margin:0"
+     onclick="buyStock('${id}')">${money(v[2]*5)}</button>
+   </div>`).join("");
+
+ document.getElementById("upgradeList").innerHTML=
+  upgrades.map(up=>{
+   const level=game.upgrades[up.id];
+   const max=level>=up.max;
+   const cost=up.costs[level]||0;
+   return `<div class="card">
+    <div class="row">
+     <strong>${up.emoji} ${up.name}</strong>
+     <strong>Lv.${level}/${up.max}</strong>
+    </div>
+    <p style="font-size:12px;color:#c9b99e">${up.desc}</p>
+    <div class="bar"><div class="fill" style="width:${level/up.max*100}%"></div></div>
+    <button class="action" onclick="buyUpgrade('${up.id}')"
+     ${max?"disabled":""}>
+     ${max?"LEVEL MAKSIMAL":"Upgrade - "+money(cost)}
+    </button>
+   </div>`;
+  }).join("");
+
+ document.getElementById("tuitionText").textContent=
+  money(game.paid)+" / "+money(game.tuition);
+ document.getElementById("tuitionBar").style.width=
+  Math.min(100,game.paid/game.tuition*100)+"%";
+ document.getElementById("tuitionPercent").textContent=
+  Math.floor(game.paid/game.tuition*100)+"% terkumpul";
+ document.getElementById("balance").textContent=money(game.money);
+ document.getElementById("savings").textContent=money(game.savings);
+ document.getElementById("income").textContent=money(game.income);
+ document.getElementById("expense").textContent=money(game.expense);
+ document.getElementById("logs").innerHTML=
+  game.logs.map(x=>"• "+x).join("<br>");
+
+ if(game.paid>=game.tuition){
+  document.getElementById("story").textContent=
+   "Perjuanganmu membuahkan hasil! UKT berhasil dibayar. Sekarang kamu bisa mengembangkan warkop dan melanjutkan perjalanan kuliah.";
+ }else if(game.day>=5){
+  document.getElementById("story").textContent=
+   "Hari demi hari berlalu. Pelanggan mulai mengenal warkopmu. Jangan menyerah, uang UKT masih harus dikumpulkan!";
+ }
+ save();
+}
+if(!game.order&&game.open)newCustomer();
+render();
+</script>
+</body>
+</html>
