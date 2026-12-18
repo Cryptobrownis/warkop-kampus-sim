@@ -3,289 +3,258 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#171323">
-<title>Warkop Akhir Bulan</title>
-
+<title>Warkop Akhir Bulan - Campus Life</title>
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:#171323;
-  color:#f8e8cb;
-  font-family:system-ui,sans-serif;
-}
+body{margin:0;background:#171323;color:#f7e8cd;font-family:system-ui,sans-serif}
 button{font:inherit;cursor:pointer}
 .game{max-width:520px;margin:auto;min-height:100vh;background:#211a29;overflow:hidden}
-header{
-  position:sticky;top:0;z-index:5;
-  display:flex;justify-content:space-around;align-items:center;
-  padding:12px 8px;background:#171323;
-  border-bottom:1px solid #806448;
-}
-.stat{text-align:center;font-size:11px;color:#c9b99e}
-.stat strong{display:block;font-size:16px;color:#ffe5ae}
-.scene{
-  height:300px;position:relative;overflow:hidden;
-  background:linear-gradient(#292b48,#66516a 55%,#292537);
-  border-bottom:5px solid #8b6448;
-}
-.scene:before{
-  content:"";position:absolute;bottom:0;width:100%;height:100px;
-  background:linear-gradient(165deg,transparent 30%,#292638 31%);
-}
-.skyline{
-  position:absolute;bottom:80px;width:100%;height:100px;
-  background:repeating-linear-gradient(90deg,#262638 0 48px,#343044 49px 54px);
-  clip-path:polygon(0 30%,15% 30%,15% 0,30% 20%,30% 35%,50% 0,70% 25%,70% 10%,100% 30%,100% 100%,0 100%);
-}
-.lamp{
-  position:absolute;top:35px;left:50%;width:12px;height:60px;
-  border-left:2px solid #e6bd78;
-}
-.lamp:after{
-  content:"";position:absolute;bottom:0;left:-11px;
-  width:23px;height:25px;border-radius:50%;
-  background:#ffdc8a;box-shadow:0 0 45px 15px #f6c76d;
-}
-.sign{
-  position:absolute;top:95px;left:5%;right:5%;
-  padding:9px;text-align:center;background:#68402e;
-  border:3px solid #b88a54;border-radius:5px;
-  font-weight:bold;letter-spacing:3px;font-size:18px;
-}
-.counter{
-  position:absolute;bottom:0;width:100%;height:45px;
-  background:#79523a;border-top:7px solid #b58a5e;
-}
-.scene-info{
-  position:absolute;bottom:55px;left:12px;
-  font-size:12px;text-shadow:1px 2px 3px black;
-}
-.cat{position:absolute;bottom:39px;right:25px;font-size:35px}
-.story{
-  margin:12px;padding:14px;background:#171323;
-  border:2px solid #76628e;border-radius:15px;
-  font-style:italic;line-height:1.6;font-size:13px;
-}
+header{position:sticky;top:0;z-index:10;background:#171323;padding:12px 8px;display:flex;justify-content:space-around;border-bottom:1px solid #806448}
+.stat{text-align:center;font-size:10px;color:#c9b99e}
+.stat b{display:block;font-size:15px;color:#ffe3ad}
+.scene{height:340px;position:relative;overflow:hidden;background:linear-gradient(#333b62,#d49c79);transition:background 1s}
+.scene.night{background:linear-gradient(#171a36,#51435f 70%,#252237)}
+.scene.classroom{background:linear-gradient(#87b8d5,#dce7d9)}
+.scene.room{background:linear-gradient(#e2b27f,#745b63)}
+.scene.sleep{background:linear-gradient(#11172d,#29223c)}
+.bg-building{position:absolute;bottom:65px;width:100%;height:145px;background:repeating-linear-gradient(90deg,#343044 0 65px,#51435a 66px 70px);clip-path:polygon(0 30%,15% 30%,15% 0,35% 20%,35% 35%,55% 5%,70% 30%,100% 15%,100% 100%,0 100%)}
+.scene.classroom .bg-building{height:240px;bottom:0;background:linear-gradient(90deg,#d3bc91 0 10%,#e9d5ae 10% 90%,#c6a980 90%);clip-path:none}
+.scene.room .bg-building,.scene.sleep .bg-building{height:220px;bottom:0;background:#705b55;clip-path:none}
+.scene-title{position:absolute;top:20px;left:0;right:0;text-align:center;font-size:19px;font-weight:bold;text-shadow:1px 2px 4px #30212a;letter-spacing:1px}
+.scene.classroom .scene-title,.scene.room .scene-title{color:#49352e;text-shadow:none}
+.visual{position:absolute;left:0;right:0;bottom:35px;text-align:center;font-size:75px;animation:bob 2s infinite ease-in-out}
+.visual .secondary{font-size:45px}
+.scene.classroom .visual{bottom:42px}
+.scene.sleep .visual{bottom:55px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes blink{0%,90%,100%{opacity:1}95%{opacity:.5}}
+@keyframes rain{to{background-position:0 100px}}
+.scene:after{content:"";position:absolute;bottom:0;width:100%;height:30px;background:#473b3c;opacity:.65}
+.scene.classroom:after{background:#9e815e}
+.scene.sleep:after{background:#171426}
+.scene.room:after{background:#513b39}
+.scene-caption{position:absolute;z-index:2;bottom:5px;left:0;right:0;text-align:center;font-size:11px}
+.story{margin:12px;padding:13px;background:#171323;border:1px solid #806d9c;border-radius:13px;font-size:13px;line-height:1.6;font-style:italic}
 .panel{padding:12px}
-.panel-title{
-  font-weight:bold;font-size:16px;margin:4px 0 12px;
-  color:#ffdda5;
-}
-.customer{
-  background:#f6e6c8;color:#39291f;
-  border-radius:13px;padding:12px;
-  display:flex;gap:12px;align-items:center;
-}
-.avatar{font-size:35px}
+.card{background:#302536;border:1px solid #70553e;border-radius:12px;padding:12px;margin-bottom:10px}
+.title{font-weight:bold;color:#ffdda5;margin:8px 0 12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.customer{background:#f5e6ca;color:#39291f;border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center}
+.avatar{font-size:34px}
 .customer small{color:#80624b}
-.order{font-size:16px;font-weight:bold}
-.products,.items,.upgrades{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:9px;
-}
-.item{
-  background:#f5e7cc;color:#3d2c22;
-  border:2px solid #b58a5b;border-radius:12px;
-  padding:10px 4px;text-align:center;min-height:95px;
-}
-.item:active{transform:scale(.96)}
-.item .emoji{font-size:29px;display:block}
-.item strong{display:block;font-size:12px}
-.item small{font-size:10px;color:#765a43}
-.item:disabled{opacity:.4;cursor:not-allowed}
-.bar{
-  background:#443344;height:9px;border-radius:10px;overflow:hidden;
-  margin-top:6px;
-}
-.fill{height:100%;background:#d6a95e;width:0%}
-.card{
-  background:#302536;padding:12px;border:1px solid #70553e;
-  border-radius:12px;margin-bottom:10px;
-}
-.row{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.action{
-  background:#a36c37;color:white;border:0;border-radius:10px;
-  padding:11px;width:100%;font-weight:bold;margin-top:8px;
-}
+.order{font-weight:bold;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.item{background:#f5e7cc;color:#3d2c22;border:2px solid #b58a5b;border-radius:11px;padding:9px 3px;text-align:center;min-height:85px}
+.item span{font-size:27px;display:block}
+.item strong{font-size:11px;display:block}
+.item small{font-size:10px}
+.item:disabled{opacity:.4}
+.action{background:#a36c37;color:white;border:0;border-radius:9px;padding:11px;width:100%;font-weight:bold;margin-top:8px}
+.secondary{background:#574456}
 .action:disabled{opacity:.4}
-.secondary{background:#534357}
-.tabs{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  background:#171323;position:sticky;bottom:0;z-index:5;
-  border-top:1px solid #765b46;
-}
-.tab{
-  border:0;background:transparent;color:#c8b69e;
-  padding:12px 2px;font-size:11px;
-}
-.tab.active{color:#ffd48b;background:#35283a}
-.page{display:none;padding-bottom:20px}
+.bar{height:9px;border-radius:10px;background:#554253;overflow:hidden;margin:7px 0}
+.fill{height:100%;background:#d6a95e;transition:width .3s}
+.page{display:none;padding-bottom:18px}
 .page.active{display:block}
-.log{
-  font-size:12px;line-height:1.8;max-height:150px;
-  overflow:auto;color:#d4c4a9;
-}
-.notice{
-  position:fixed;bottom:75px;left:50%;transform:translateX(-50%);
-  background:#f3dfb9;color:#30241e;padding:12px 18px;
-  border-radius:12px;display:none;z-index:10;
-  width:max-content;max-width:90%;font-size:13px;
-}
+.tabs{position:sticky;bottom:0;z-index:10;background:#171323;border-top:1px solid #765b46;display:grid;grid-template-columns:repeat(5,1fr)}
+.tab{background:none;border:0;color:#c8b69e;padding:10px 1px;font-size:10px}
+.tab.active{color:#ffd48b;background:#35283a}
+.notice{display:none;position:fixed;z-index:20;bottom:75px;left:50%;transform:translateX(-50%);background:#f3dfb9;color:#30241e;padding:12px 16px;border-radius:12px;width:max-content;max-width:90%;font-size:13px}
+.log{font-size:12px;line-height:1.8;max-height:180px;overflow:auto;color:#d4c4a9}
+.choice{display:block;width:100%;padding:12px;text-align:left;background:#f4e4c8;color:#39291f;border:2px solid #b58a5b;border-radius:9px;margin:7px 0}
+.exam{background:#f5e6ca;color:#382b26;border-radius:12px;padding:15px}
+.exam h3{margin-top:0}
+.badge{font-size:11px;background:#514050;border-radius:20px;padding:5px 9px}
 </style>
 </head>
-
 <body>
 <div class="game">
 
 <header>
- <div class="stat">🕒 WAKTU<strong id="clock">07:00</strong></div>
- <div class="stat">💰 UANG<strong id="money">Rp100.000</strong></div>
- <div class="stat">📅 HARI<strong id="day">1</strong></div>
+ <div class="stat">🕒 JAM<b id="clock">07:00</b></div>
+ <div class="stat">💰 UANG<b id="money">Rp100.000</b></div>
+ <div class="stat">📅 HARI<b id="day">1</b></div>
+ <div class="stat">⚡ ENERGI<b id="energy">100%</b></div>
 </header>
 
-<div class="scene">
- <div class="skyline"></div>
- <div class="sign">☕ WARKOP KAMPUS</div>
- <div class="lamp"></div>
- <div class="scene-info">
-   <span id="weather">🌙 Suasana malam</span><br>
-   <span id="customers">Pelanggan: 0</span>
- </div>
- <div class="cat">🐈</div>
- <div class="counter"></div>
+<div class="scene night" id="scene">
+ <div class="bg-building"></div>
+ <div class="scene-title" id="sceneTitle">WARKOP KAMPUS</div>
+ <div class="visual" id="visual">☕ 🪑 🏮</div>
+ <div class="scene-caption" id="caption">Warung kecil perjuangan seorang mahasiswa</div>
 </div>
 
-<div class="story" id="story">
-Kamu adalah mahasiswa perantauan. Semester baru sebentar lagi dimulai,
-tetapi uang UKT belum terkumpul. Dengan modal seadanya, kamu memutuskan
-membuka warkop kecil dekat kampus.
-</div>
+<div class="story" id="story"></div>
 
-<!-- HALAMAN WARUNG -->
-<section class="page active" id="warung">
+<!-- HOME -->
+<section class="page active" id="home">
  <div class="panel">
-  <div class="panel-title">👨‍🍳 Pelanggan</div>
-  <div class="customer">
-   <div class="avatar" id="avatar">🧑‍🎓</div>
-   <div>
-    <small id="customerType">Mahasiswa</small>
-    <div class="order" id="order">Belum ada pesanan</div>
-    <small id="customerNote">Tunggu pelanggan datang.</small>
+  <div class="row title">
+   <span id="activityName">☕ Warkop</span>
+   <span class="badge" id="activityStatus">Buka</span>
+  </div>
+
+  <div id="warungUI">
+   <div class="title">👨‍🍳 Pesanan pelanggan</div>
+   <div class="customer">
+    <div class="avatar" id="avatar">🧑‍🎓</div>
+    <div>
+     <small id="customerType">Mahasiswa</small>
+     <div class="order" id="order">Belum ada pesanan</div>
+     <small id="customerNote">Menunggu pelanggan</small>
+    </div>
+   </div>
+   <div class="title">🥤 Menu minuman dan makanan</div>
+   <div class="grid" id="products"></div>
+   <div class="card" style="margin-top:12px">
+    <div class="row"><b>🔥 Kompor & termos</b><span id="equipment">Lv.1</span></div>
+    <p style="font-size:12px">Air panas: <span id="water">100</span>%</p>
+    <div class="bar"><div class="fill" id="waterBar"></div></div>
+    <button class="action secondary" onclick="refillWater()">♨️ Isi ulang termos</button>
    </div>
   </div>
 
-  <div class="panel-title" style="margin-top:18px">🥤 Pilih produk</div>
-  <div class="products" id="products"></div>
+  <div id="classUI" style="display:none">
+   <div class="card">
+    <b>📚 Mata kuliah hari ini</b>
+    <h3 id="subject">Pengantar Ilmu Komunikasi</h3>
+    <p id="lectureText" style="font-size:13px">Dosen sedang menjelaskan materi di depan kelas.</p>
+    <div class="row"><span>Partisipasi kuliah</span><b id="attendance">0%</b></div>
+    <div class="bar"><div class="fill" id="attendanceBar"></div></div>
+    <button class="action" onclick="studyClass()">Ikuti perkuliahan 📖</button>
+   </div>
+  </div>
 
-  <div class="card" style="margin-top:15px">
-   <div class="row">
-    <strong>🔥 Peralatan memasak</strong>
-    <span id="stoveInfo">Kompor Lv.1</span>
+  <div id="freeUI" style="display:none">
+   <div class="card">
+    <b>🏠 Waktu pribadi</b>
+    <p style="font-size:13px">Kamu memiliki waktu sebelum warkop dibuka. Gunakan untuk belajar, mengerjakan tugas atau beristirahat.</p>
+    <button class="action" onclick="study()">📖 Belajar untuk ujian</button>
+    <button class="action secondary" onclick="assignment()">📝 Kerjakan tugas kampus</button>
+    <button class="action secondary" onclick="rest()">😴 Istirahat sebentar</button>
    </div>
-   <div class="row">
-    <span>Air panas</span><strong id="waterInfo">100%</strong>
+  </div>
+
+  <div id="sleepUI" style="display:none">
+   <div class="card">
+    <b>🌙 Saatnya tidur</b>
+    <p style="font-size:13px">Tubuhmu perlu istirahat setelah kuliah dan bekerja. Energi akan pulih saat tidur.</p>
+    <button class="action" onclick="sleepNow()">Tidur sampai pagi 🛏️</button>
    </div>
-   <div class="bar"><div class="fill" id="waterBar"></div></div>
-   <button class="action secondary" onclick="refillWater()">♨️ Isi ulang termos</button>
+  </div>
+
+  <div id="examUI" style="display:none">
+   <div class="exam">
+    <h3>📝 UJIAN KAMPUS</h3>
+    <p id="examDescription">Ujian semester dimulai.</p>
+    <div id="examQuestion"></div>
+    <div id="examResult"></div>
+   </div>
   </div>
 
   <div class="card">
-   <div class="row">
-    <strong>⏰ Operasional warung</strong>
-    <span id="status">Buka</span>
-   </div>
-   <button class="action" onclick="nextTime()">Lanjutkan waktu ⏩</button>
-   <button class="action secondary" onclick="closeDay()">Tutup warung & istirahat</button>
+   <div class="row"><b>⏰ Waktu permainan</b><b id="timeText">07:00</b></div>
+   <button class="action" onclick="advanceTime()">Lanjutkan waktu +30 menit ⏩</button>
   </div>
  </div>
 </section>
 
-<!-- HALAMAN STOK -->
-<section class="page" id="stok">
+<!-- STOCK -->
+<section class="page" id="stock">
  <div class="panel">
-  <div class="panel-title">📦 Persediaan bahan</div>
-  <div class="items" id="inventory"></div>
-  <div class="card" style="margin-top:15px">
-   <strong>🛒 Toko bahan baku</strong>
-   <p style="font-size:12px;color:#c9b99e">Beli bahan untuk menambah stok dagangan.</p>
+  <div class="title">📦 Persediaan bahan</div>
+  <div class="grid" id="inventory"></div>
+  <div class="card">
+   <b>🛒 Toko bahan baku</b>
    <div id="shop"></div>
   </div>
  </div>
 </section>
 
-<!-- HALAMAN UPGRADE -->
+<!-- UPGRADE -->
 <section class="page" id="upgrade">
  <div class="panel">
-  <div class="panel-title">🔧 Upgrade Warkop</div>
+  <div class="title">🔧 Pengembangan warkop</div>
   <div id="upgradeList"></div>
  </div>
 </section>
 
-<!-- HALAMAN KEUANGAN -->
-<section class="page" id="keuangan">
+<!-- CAMPUS -->
+<section class="page" id="campus">
  <div class="panel">
-  <div class="panel-title">🎓 Keuangan Mahasiswa</div>
+  <div class="title">🎓 Akademik kampus</div>
   <div class="card">
-   <small>Target pembayaran UKT</small>
+   <div class="row"><b>Nilai akademik</b><b id="grade">0</b></div>
+   <div class="bar"><div class="fill" id="gradeBar"></div></div>
+   <div class="row"><span>Persiapan ujian</span><b id="preparation">0</b></div>
+   <div class="bar"><div class="fill" id="prepBar"></div></div>
+   <div class="row"><span>Kehadiran</span><b id="attendanceTotal">0</b></div>
+   <p style="font-size:12px;color:#c9b99e">Ujian berlangsung setiap hari ke-7, ke-14, ke-21, dan seterusnya pada pukul 08.00–13.00.</p>
+  </div>
+  <div class="card">
+   <b>📚 Jadwal kuliah</b>
+   <p style="font-size:13px">Senin–Jumat: 08.00–13.00</p>
+   <p style="font-size:13px">Sabtu–Minggu: waktu bebas akademik.</p>
+  </div>
+ </div>
+</section>
+
+<!-- FINANCE -->
+<section class="page" id="finance">
+ <div class="panel">
+  <div class="title">💰 Keuangan mahasiswa</div>
+  <div class="card">
+   <small>Target UKT semester</small>
    <h2 id="tuitionText">Rp0 / Rp3.500.000</h2>
    <div class="bar"><div class="fill" id="tuitionBar"></div></div>
    <p id="tuitionPercent">0% terkumpul</p>
    <button class="action" onclick="payTuition()">Bayar UKT 🎓</button>
   </div>
   <div class="card">
-   <div class="row"><span>💰 Saldo usaha</span><strong id="balance">Rp0</strong></div>
-   <div class="row"><span>🏦 Tabungan UKT</span><strong id="savings">Rp0</strong></div>
-   <div class="row"><span>📈 Total pendapatan</span><strong id="income">Rp0</strong></div>
-   <div class="row"><span>📉 Total pengeluaran</span><strong id="expense">Rp0</strong></div>
+   <div class="row"><span>Saldo usaha</span><b id="balance"></b></div>
+   <div class="row"><span>Tabungan UKT</span><b id="savings"></b></div>
+   <div class="row"><span>Pendapatan</span><b id="income"></b></div>
+   <div class="row"><span>Pengeluaran</span><b id="expense"></b></div>
   </div>
-  <div class="card">
-   <strong>📖 Catatan aktivitas</strong>
-   <div class="log" id="logs"></div>
-  </div>
-  <button class="action secondary" onclick="resetGame()">Mulai permainan baru</button>
+  <div class="card"><b>📖 Riwayat aktivitas</b><div class="log" id="logs"></div></div>
+  <button class="action secondary" onclick="resetGame()">Reset permainan</button>
  </div>
 </section>
 
 <nav class="tabs">
- <button class="tab active" onclick="showPage('warung',this)">☕<br>Warung</button>
- <button class="tab" onclick="showPage('stok',this)">📦<br>Stok</button>
- <button class="tab" onclick="showPage('upgrade',this)">🔧<br>Upgrade</button>
- <button class="tab" onclick="showPage('keuangan',this)">🎓<br>Keuangan</button>
+ <button class="tab active" onclick="page('home',this)">🏠<br>Aktivitas</button>
+ <button class="tab" onclick="page('stock',this)">📦<br>Stok</button>
+ <button class="tab" onclick="page('upgrade',this)">🔧<br>Upgrade</button>
+ <button class="tab" onclick="page('campus',this)">🎓<br>Kampus</button>
+ <button class="tab" onclick="page('finance',this)">💰<br>Uang</button>
 </nav>
 </div>
-
 <div class="notice" id="notice"></div>
 
 <script>
 const initial={
- money:100000,
- savings:0,
- income:0,
- expense:0,
- tuition:3500000,
- paid:0,
- day:1,
- hour:7,
- minute:0,
- water:100,
- open:true,
- customers:0,
- served:0,
- inventory:{
-  coffee:15,sugar:20,milk:10,tea:10,
-  noodle:10,egg:5,ice:10,ginger:5
- },
- upgrades:{
-  thermos:1,glass:1,stove:1,tables:1
- },
- order:null,
- logs:["Hari pertama: Warkop kecil resmi dibuka!"],
+ money:100000,savings:0,income:0,expense:0,
+ tuition:3500000,paid:0,day:1,hour:7,minute:0,
+ energy:100,water:100,open:true,
+ inventory:{coffee:15,sugar:20,milk:10,tea:10,noodle:10,egg:5,ice:10,ginger:5},
+ upgrades:{thermos:1,glass:1,stove:1,tables:1},
+ preparation:0,grade:0,attendance:0,
+ classProgress:0,order:null,served:0,
+ examDone:false,examStarted:false,examIndex:0,examScore:0,
+ assignmentCount:0,logs:["Hari pertama: Kamu mulai merintis warkop."],
 };
-let game;
-try{
- game=JSON.parse(localStorage.getItem("warkopSave"))||structuredClone(initial);
-}catch(e){game=structuredClone(initial)}
+let g;
+try{g=JSON.parse(localStorage.getItem("warkopV2"))||structuredClone(initial)}
+catch(e){g=structuredClone(initial)}
+
+const items={
+ coffee:["Kopi","☕",2500],sugar:["Gula","🧂",1000],
+ milk:["Susu","🥛",3000],tea:["Teh","🍵",2000],
+ noodle:["Mi instan","🍜",3000],egg:["Telur","🥚",2500],
+ ice:["Es batu","🧊",1000],ginger:["Jahe","🫚",2000]
+};
 
 const products=[
  {id:"coffee",name:"Kopi Hitam",emoji:"☕",price:8000,recipe:{coffee:1,sugar:1},water:10},
@@ -298,313 +267,290 @@ const products=[
  {id:"ginger",name:"Susu Jahe",emoji:"🫖",price:13000,recipe:{milk:1,ginger:1,sugar:1},water:15}
 ];
 
-const items={
- coffee:["Kopi","☕",2500],
- sugar:["Gula","🧂",1000],
- milk:["Susu","🥛",3000],
- tea:["Teh","🍵",2000],
- noodle:["Mi instan","🍜",3000],
- egg:["Telur","🥚",2500],
- ice:["Es batu","🧊",1000],
- ginger:["Jahe","🫚",2000]
-};
-
 const upgrades=[
- {id:"thermos",name:"Termos air panas",emoji:"🫖",
-  desc:"Kapasitas air panas bertambah.",
-  costs:[0,30000,75000,150000],max:4},
- {id:"glass",name:"Gelas & mangkuk",emoji:"🥛",
-  desc:"Menambah kapasitas peralatan minum.",
-  costs:[0,25000,60000,120000],max:4},
- {id:"stove",name:"Kompor masak",emoji:"🔥",
-  desc:"Memasak lebih cepat dan membuka menu mi.",
-  costs:[0,50000,100000,200000],max:4},
- {id:"tables",name:"Meja pelanggan",emoji:"🪑",
-  desc:"Menambah jumlah pelanggan yang bisa dilayani.",
-  costs:[0,40000,90000,180000],max:4}
+ {id:"thermos",name:"Termos air panas",emoji:"🫖",desc:"Menambah kapasitas air.",costs:[0,30000,75000,150000]},
+ {id:"glass",name:"Gelas dan mangkuk",emoji:"🥛",desc:"Menambah kenyamanan pelayanan.",costs:[0,25000,60000,120000]},
+ {id:"stove",name:"Kompor",emoji:"🔥",desc:"Meningkatkan fasilitas memasak.",costs:[0,50000,100000,200000]},
+ {id:"tables",name:"Meja pelanggan",emoji:"🪑",desc:"Menambah kapasitas pelanggan.",costs:[0,40000,90000,180000]}
 ];
 
-function money(n){
- return "Rp"+Math.floor(n).toLocaleString("id-ID");
+const subjects=[
+ "Pengantar Ilmu Komunikasi",
+ "Teori Komunikasi",
+ "Komunikasi Antarpribadi",
+ "Komunikasi Massa",
+ "Strategi Media",
+ "Metode Penelitian"
+];
+
+const questions=[
+ {q:"Apa yang dimaksud dengan komunikasi?",a:["Proses penyampaian pesan","Proses memasak","Kegiatan olahraga"],correct:0},
+ {q:"Siapa penerima pesan dalam komunikasi?",a:["Komunikator","Komunikan","Media"],correct:1},
+ {q:"Apa fungsi media dalam komunikasi?",a:["Menghambat pesan","Menyampaikan pesan","Menghapus pesan"],correct:1},
+ {q:"Komunikasi dua arah disebut?",a:["Interaktif","Monolog","Diam"],correct:0},
+ {q:"Apa yang dimaksud umpan balik?",a:["Balasan pesan","Biaya kuliah","Judul buku"],correct:0}
+];
+
+function money(n){return "Rp"+Math.floor(n).toLocaleString("id-ID")}
+function save(){localStorage.setItem("warkopV2",JSON.stringify(g))}
+function log(t){g.logs.unshift("Hari "+g.day+": "+t);g.logs=g.logs.slice(0,40)}
+function note(t){
+ let e=document.getElementById("notice");e.textContent=t;e.style.display="block";
+ setTimeout(()=>e.style.display="none",2300);
 }
-function save(){
- localStorage.setItem("warkopSave",JSON.stringify(game));
-}
-function notify(message){
- const el=document.getElementById("notice");
- el.textContent=message;
- el.style.display="block";
- setTimeout(()=>el.style.display="none",2300);
-}
-function log(message){
- game.logs.unshift("Hari "+game.day+": "+message);
- game.logs=game.logs.slice(0,35);
-}
-function showPage(id,button){
+function page(id,b){
  document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
  document.getElementById(id).classList.add("active");
- button.classList.add("active");
- render();
+ b.classList.add("active");render();
+}
+function activity(){
+ if(g.hour>=8&&g.hour<13){
+  if(g.day%7===0)return "exam";
+  if(g.day%7!==6&&g.day%7!==0)return "class";
+  return "free";
+ }
+ if(g.hour>=13&&g.hour<18)return "free";
+ if(g.hour>=18&&g.hour<24)return "shop";
+ return "sleep";
 }
 function newCustomer(){
- if(!game.open||game.order)return;
- const p=products.filter(x=>
-   x.id!=="egg"||game.upgrades.stove>=2
- );
- const product=p[Math.floor(Math.random()*p.length)];
- const names=["Mahasiswa","Pengemudi Ojol","Anak Kos","Pegawai","Mahasiswa tingkat akhir"];
- const faces=["🧑‍🎓","🛵","👨‍🎓","👨‍💼","👩‍🎓"];
- const index=Math.floor(Math.random()*names.length);
- game.order={
-  product:product.id,
-  name:names[index],
-  face:faces[index],
-  tip:Math.random()<.25?2000:0
- };
- game.customers++;
- log("Pelanggan datang memesan "+product.name+".");
+ if(g.order||!g.open)return;
+ let p=products.filter(x=>x.id!=="egg"||g.upgrades.stove>=2);
+ let chosen=p[Math.floor(Math.random()*p.length)];
+ let names=["Mahasiswa","Anak kos","Pengemudi ojol","Pegawai","Mahasiswa tingkat akhir"];
+ let faces=["🧑‍🎓","👨‍🎓","🛵","👨‍💼","👩‍🎓"];
+ let i=Math.floor(Math.random()*names.length);
+ g.order={product:chosen.id,name:names[i],face:faces[i]};
 }
 function serve(id){
- if(!game.open){notify("Warung sedang tutup!");return}
- if(!game.order){notify("Belum ada pelanggan.");return}
- const product=products.find(x=>x.id===id);
- if(game.order.product!==id){
-  notify("Pesanan tidak sesuai!");
-  return;
+ if(activity()!=="shop"||!g.order)return;
+ if(g.order.product!==id){note("Pesanan pelanggan tidak sesuai!");return}
+ let p=products.find(x=>x.id===id);
+ if(p.cook&&g.upgrades.stove<1){note("Belum memiliki kompor.");return}
+ for(let k in p.recipe){
+  if(g.inventory[k]<p.recipe[k]){note("Stok "+items[k][0]+" habis!");return}
  }
- if(product.cook&&game.upgrades.stove<1){
-  notify("Kamu belum memiliki kompor.");
-  return;
- }
- for(const key in product.recipe){
-  if(game.inventory[key]<product.recipe[key]){
-   notify("Stok "+items[key][0]+" habis!");
-   return;
-  }
- }
- if(game.water<product.water){
-  notify("Air termos tidak cukup. Isi ulang dahulu!");
-  return;
- }
- for(const key in product.recipe){
-  game.inventory[key]-=product.recipe[key];
- }
- game.water-=product.water;
- let earnings=product.price+game.order.tip;
- game.money+=earnings;
- game.income+=earnings;
- game.served++;
- log("Menjual "+product.name+" seharga "+money(earnings)+".");
- game.order=null;
- advance(15);
- notify("Pesanan berhasil! +"+money(earnings));
- newCustomer();
- render();
-}
-function advance(minutes){
- game.minute+=minutes;
- if(game.minute>=60){
-  game.hour+=Math.floor(game.minute/60);
-  game.minute%=60;
- }
- if(game.hour>=23){
-  game.hour=23;
-  game.open=false;
-  log("Waktu operasional berakhir.");
-  game.order=null;
- }
-}
-function nextTime(){
- if(!game.open){notify("Warung sudah tutup.");return}
- advance(30);
- if(!game.order)newCustomer();
- render();
-}
-function closeDay(){
- if(game.open){
-  game.open=false;
-  game.order=null;
- }
- const living=15000;
- if(game.money>=living){
-  game.money-=living;
-  game.expense+=living;
-  log("Biaya makan dan kebutuhan harian "+money(living)+".");
- }else{
-  log("Uang tidak cukup untuk kebutuhan harian.");
- }
- game.day++;
- game.hour=7;
- game.minute=0;
- game.water=100;
- game.open=true;
- game.order=null;
- log("Warung dibuka kembali pada hari baru.");
- notify("Hari baru dimulai!");
+ if(g.water<p.water){note("Air termos tidak cukup!");return}
+ for(let k in p.recipe)g.inventory[k]-=p.recipe[k];
+ g.water-=p.water;
+ let income=p.price+(Math.random()<.2?2000:0);
+ g.money+=income;g.income+=income;g.served++;
+ log("Menjual "+p.name+" seharga "+money(income));
+ g.order=null;g.energy=Math.max(0,g.energy-2);
+ note("Pesanan selesai! +"+money(income));
  render();
 }
 function refillWater(){
- const capacity=100+(game.upgrades.thermos-1)*100;
- if(game.water>=capacity){notify("Termos masih penuh.");return}
- const cost=3000;
- if(game.money<cost){notify("Uang tidak cukup.");return}
- game.money-=cost;
- game.expense+=cost;
- game.water=capacity;
- log("Mengisi ulang termos.");
- notify("Termos sudah penuh.");
- render();
+ if(activity()!=="shop"){note("Isi termos saat warkop beroperasi.");return}
+ let capacity=100+(g.upgrades.thermos-1)*100;
+ let cost=3000;
+ if(g.water>=capacity){note("Termos masih penuh.");return}
+ if(g.money<cost){note("Uang tidak cukup.");return}
+ g.money-=cost;g.expense+=cost;g.water=capacity;
+ log("Mengisi ulang termos.");render();
 }
 function buyStock(id){
- const item=items[id];
- const quantity=5;
- const cost=item[2]*quantity;
- if(game.money<cost){notify("Uang tidak cukup.");return}
- game.money-=cost;
- game.expense+=cost;
- game.inventory[id]+=quantity;
- log("Membeli "+quantity+" "+item[0]+".");
- render();
+ let cost=items[id][2]*5;
+ if(g.money<cost){note("Uang tidak cukup.");return}
+ g.money-=cost;g.expense+=cost;g.inventory[id]+=5;
+ log("Membeli stok "+items[id][0]+".");render();
 }
 function buyUpgrade(id){
- const up=upgrades.find(x=>x.id===id);
- const level=game.upgrades[id];
- if(level>=up.max){notify("Upgrade sudah maksimal.");return}
- const cost=up.costs[level];
- if(game.money<cost){notify("Uang tidak cukup.");return}
- game.money-=cost;
- game.expense+=cost;
- game.upgrades[id]++;
- log("Upgrade "+up.name+" ke level "+game.upgrades[id]+".");
- notify("Upgrade berhasil!");
+ let u=upgrades.find(x=>x.id===id),level=g.upgrades[id];
+ if(level>=4){note("Level maksimal.");return}
+ let cost=u.costs[level];
+ if(g.money<cost){note("Uang tidak cukup.");return}
+ g.money-=cost;g.expense+=cost;g.upgrades[id]++;
+ log("Upgrade "+u.name+" ke level "+g.upgrades[id]);render();
+}
+function studyClass(){
+ if(activity()!=="class"){note("Bukan jam kuliah.");return}
+ if(g.classProgress>=100){note("Materi kuliah hari ini selesai.");return}
+ if(g.energy<5){note("Energi terlalu rendah.");return}
+ g.classProgress=Math.min(100,g.classProgress+25);
+ g.attendance++;
+ g.energy-=5;
+ g.preparation+=2;
+ log("Mengikuti perkuliahan.");
+ if(g.classProgress===100)note("Kuliah hari ini selesai!");
+ render();
+}
+function study(){
+ if(activity()!=="free"){note("Belajar mandiri dilakukan pukul 13.00-18.00.");return}
+ if(g.energy<10){note("Energi tidak cukup.");return}
+ g.preparation+=10;g.energy-=10;
+ log("Belajar mandiri untuk ujian.");
+ note("+10 persiapan ujian");render();
+}
+function assignment(){
+ if(activity()!=="free"){note("Kerjakan tugas pada waktu bebas.");return}
+ if(g.energy<15){note("Energi tidak cukup.");return}
+ g.energy-=15;g.preparation+=5;g.assignmentCount++;
+ g.money+=5000;g.income+=5000;
+ log("Menyelesaikan tugas freelance kampus, mendapat Rp5.000.");
+ render();
+}
+function rest(){
+ if(activity()!=="free"){note("Belum waktu istirahat.");return}
+ g.energy=Math.min(100,g.energy+25);
+ log("Istirahat siang.");render();
+}
+function sleepNow(){
+ if(activity()!=="sleep"){note("Belum waktunya tidur.");return}
+ g.hour=8;g.minute=0;g.day++;
+ g.energy=100;g.water=100;g.open=true;
+ g.order=null;g.classProgress=0;g.examStarted=false;
+ log("Bangun tidur dan bersiap kuliah.");
+ if(g.day%7===0)log("Hari ini adalah hari ujian kampus!");
+ note("Selamat pagi! Hari baru dimulai.");
+ render();
+}
+function advanceTime(){
+ let a=activity();
+ if(a==="sleep"){sleepNow();return}
+ if(a==="exam"&&!g.examDone){
+  note("Selesaikan ujian sebelum waktu berlalu.");return;
+ }
+ if(a==="class"&&g.classProgress<100){
+  g.energy=Math.max(0,g.energy-3);
+ }
+ if(a==="shop"&&!g.order)newCustomer();
+ g.minute+=30;
+ if(g.minute>=60){g.minute-=60;g.hour++}
+ if(g.hour===13&&g.day%7===0)g.examDone=false;
+ if(g.hour>=24){g.hour=0;g.minute=0;g.order=null}
+ if(g.hour===18){g.order=null;newCustomer()}
  render();
 }
 function payTuition(){
- const remaining=game.tuition-game.paid;
- if(remaining<=0){notify("UKT sudah lunas!");return}
- if(game.money<remaining){
-  notify("Uang belum cukup untuk melunasi UKT.");
-  return;
- }
- game.money-=remaining;
- game.paid+=remaining;
- game.savings=game.paid;
- game.expense+=remaining;
- log("UKT berhasil dibayar!");
- notify("SELAMAT! UKT berhasil dilunasi! 🎓");
+ let remain=g.tuition-g.paid;
+ if(g.money<remain){note("Uang belum cukup.");return}
+ if(remain<=0){note("UKT sudah lunas!");return}
+ g.money-=remain;g.paid+=remain;g.savings=g.paid;
+ g.expense+=remain;log("UKT berhasil dibayar!");
+ note("SELAMAT! UKT berhasil lunas!");render();
+}
+function startExam(){
+ if(activity()!=="exam"||g.examDone){note("Belum waktunya ujian.");return}
+ if(g.examStarted)return;
+ g.examStarted=true;g.examIndex=0;g.examScore=0;
+ showQuestion();render();
+}
+function showQuestion(){
+ const q=questions[g.examIndex];
+ if(!q){finishExam();return}
+ document.getElementById("examQuestion").innerHTML=
+  "<b>"+(g.examIndex+1)+". "+q.q+"</b>"+
+  q.a.map((a,i)=>`<button class="choice" onclick="answer(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join("");
+}
+function answer(i){
+ if(!g.examStarted||g.examDone)return;
+ if(i===questions[g.examIndex].correct)g.examScore++;
+ g.examIndex++;
+ if(g.examIndex>=questions.length)finishExam();
+ else showQuestion();
+}
+function finishExam(){
+ let score=Math.round(g.examScore/questions.length*100);
+ g.grade=Math.round((g.grade+score)/2);
+ g.preparation=Math.max(0,g.preparation-20);
+ g.examDone=true;g.examStarted=false;
+ document.getElementById("examQuestion").innerHTML="";
+ document.getElementById("examResult").innerHTML=
+  "<h2>Nilai ujian: "+score+"</h2><p>"+(score>=60?"Selamat, kamu lulus ujian!":"Kamu belum mencapai nilai kelulusan. Belajar lebih giat!")+"</p>";
+ log("Mengikuti ujian kampus dengan nilai "+score+".");
+ note("Ujian selesai! Nilai "+score);
  render();
 }
 function resetGame(){
- if(!confirm("Hapus semua progres dan mulai dari awal?"))return;
- game=structuredClone(initial);
- save();
- render();
- notify("Permainan dimulai kembali.");
+ if(!confirm("Hapus seluruh progres permainan?"))return;
+ g=structuredClone(initial);save();render();
 }
-
 function render(){
- document.getElementById("money").textContent=money(game.money);
- document.getElementById("day").textContent=game.day;
- document.getElementById("clock").textContent=
-  String(game.hour).padStart(2,"0")+":"+
-  String(game.minute).padStart(2,"0");
- document.getElementById("weather").textContent=
-  game.hour<10?"🌅 Pagi hari":
-  game.hour<15?"☀️ Siang hari":
-  game.hour<18?"🌇 Sore hari":"🌙 Malam hari";
- document.getElementById("customers").textContent=
-  "Pelanggan dilayani: "+game.served;
- document.getElementById("status").textContent=
-  game.open?"🟢 Buka":"🔴 Tutup";
- document.getElementById("waterInfo").textContent=game.water+"%";
- document.getElementById("waterBar").style.width=
-  Math.min(100,game.water/(100+(game.upgrades.thermos-1)*100)*100)+"%";
- document.getElementById("stoveInfo").textContent=
-  "Kompor Lv."+game.upgrades.stove;
+ let a=activity();
+ const scene=document.getElementById("scene");
+ scene.className="scene "+(a==="class"||a==="exam"?"classroom":a==="free"?"room":a==="sleep"?"sleep":"night");
+ const config={
+  shop:["☕ WARKOP KAMPUS","☕ 🪑 🏮","Malam yang panjang, pelanggan mulai berdatangan."],
+  class:["🎓 RUANG PERKULIAHAN","🧑‍🎓 📚 👨‍🏫","Dosen sedang mengajar di depan kelas."],
+  exam:["📝 RUANG UJIAN","🧑‍🎓 📝 🪑","Suasana ujian berlangsung dengan tenang."],
+  free:["🏠 KAMAR KOS MAHASISWA","🧑‍🎓 📖 💻","Waktunya mengurus kehidupan dan tugas kuliah."],
+  sleep:["🌙 WAKTU ISTIRAHAT","🛏️ 😴 🌙","Mahasiswa tertidur setelah hari yang melelahkan."]
+ }[a];
+ document.getElementById("sceneTitle").textContent=config[0];
+ document.getElementById("visual").textContent=config[1];
+ document.getElementById("caption").textContent=config[2];
 
- const order=game.order;
- document.getElementById("avatar").textContent=order?order.face:"☕";
- document.getElementById("customerType").textContent=
-  order?order.name:"Belum ada pelanggan";
- document.getElementById("order").textContent=order?
-  "Pesanan: "+products.find(p=>p.id===order.product).name:
-  "Belum ada pesanan";
- document.getElementById("customerNote").textContent=order?
-  "Silakan buat pesanan pelanggan.":"Tunggu pelanggan datang.";
+ document.getElementById("story").textContent=
+ a==="shop"?"Malam telah tiba. Kamu membuka warkop untuk mengumpulkan uang pembayaran semester. Setiap gelas kopi membawa harapan baru.":
+ a==="class"?"Kamu harus tetap kuliah meskipun semalam bekerja. Pendidikan adalah alasan utama kamu berjuang.":
+ a==="exam"?"Hari ujian telah tiba. Inilah saatnya membuktikan hasil belajarmu. Persiapkan diri dan kerjakan soal dengan baik.":
+ a==="free"?"Kuliah selesai. Sebelum membuka warkop malam nanti, manfaatkan waktu untuk belajar, menyelesaikan tugas, atau beristirahat.":
+ "Hari yang melelahkan telah berlalu. Istirahatlah. Besok kamu harus kembali kuliah dan berjuang.";
+
+ document.getElementById("activityName").textContent=config[0];
+ document.getElementById("activityStatus").textContent=
+ a==="shop"?"WARKOP BUKA":a==="class"?"KULIAH":a==="exam"?"UJIAN":a==="free"?"WAKTU BEBAS":"TIDUR";
+ ["warungUI","classUI","freeUI","sleepUI","examUI"].forEach(x=>document.getElementById(x).style.display="none");
+ document.getElementById(
+  {shop:"warungUI",class:"classUI",free:"freeUI",sleep:"sleepUI",exam:"examUI"}[a]
+ ).style.display="block";
+
+ document.getElementById("clock").textContent=String(g.hour).padStart(2,"0")+":"+String(g.minute).padStart(2,"0");
+ document.getElementById("timeText").textContent=document.getElementById("clock").textContent;
+ document.getElementById("money").textContent=money(g.money);
+ document.getElementById("day").textContent=g.day;
+ document.getElementById("energy").textContent=g.energy+"%";
 
  document.getElementById("products").innerHTML=products.map(p=>{
-  const available=Object.keys(p.recipe).every(k=>
-   game.inventory[k]>=p.recipe[k])&&game.water>=p.water;
-  const locked=p.id==="egg"&&game.upgrades.stove<2;
-  const selected=order&&order.product===p.id;
-  return `<button class="item" onclick="serve('${p.id}')"
-   ${!selected||!game.open||!available||locked?"disabled":""}>
-   <span class="emoji">${p.emoji}</span>
-   <strong>${p.name}</strong>
-   <small>${money(p.price)}</small>
-   ${locked?"<small>Kompor Lv.2</small>":""}
-  </button>`;
+  let selected=g.order&&g.order.product===p.id;
+  let available=Object.keys(p.recipe).every(k=>g.inventory[k]>=p.recipe[k])&&g.water>=p.water;
+  let locked=p.id==="egg"&&g.upgrades.stove<2;
+  return `<button class="item" onclick="serve('${p.id}')" ${!selected||!available||locked?"disabled":""}>
+  <span>${p.emoji}</span><strong>${p.name}</strong><small>${money(p.price)}</small></button>`;
+ }).join("");
+ document.getElementById("avatar").textContent=g.order?g.order.face:"☕";
+ document.getElementById("customerType").textContent=g.order?g.order.name:"Menunggu pelanggan";
+ document.getElementById("order").textContent=g.order?"Pesanan: "+products.find(p=>p.id===g.order.product).name:"Belum ada pesanan";
+ document.getElementById("customerNote").textContent=g.order?"Silakan buat pesanan.":"Pelanggan belum datang.";
+
+ document.getElementById("equipment").textContent="Kompor Lv."+g.upgrades.stove+" | Termos Lv."+g.upgrades.thermos;
+ document.getElementById("water").textContent=g.water;
+ document.getElementById("waterBar").style.width=Math.min(100,g.water/(100+(g.upgrades.thermos-1)*100)*100)+"%";
+
+ document.getElementById("subject").textContent=subjects[(g.day-1)%subjects.length];
+ document.getElementById("attendance").textContent=g.classProgress+"%";
+ document.getElementById("attendanceBar").style.width=g.classProgress+"%";
+ document.getElementById("lectureText").textContent=g.classProgress>=100?"Materi hari ini telah selesai.": "Dosen menjelaskan materi. Ikuti perkuliahan untuk meningkatkan pemahaman.";
+ document.getElementById("examDescription").textContent=g.examDone?"Ujian hari ini telah selesai.":g.examStarted?"Jawab pertanyaan dengan benar.":"Hari ujian telah tiba! Tekan tombol mulai untuk mengerjakan soal.";
+ if(!g.examStarted&&!g.examDone)document.getElementById("examQuestion").innerHTML='<button class="action" onclick="startExam()">Mulai ujian</button>';
+ if(g.examDone&&!g.examStarted&& !document.getElementById("examResult").innerHTML.includes("Nilai ujian"))document.getElementById("examResult").innerHTML="<p>Ujian telah diselesaikan.</p>";
+
+ document.getElementById("inventory").innerHTML=Object.entries(items).map(([id,v])=>
+ `<div class="item"><span>${v[1]}</span><strong>${v[0]}</strong><small>Stok: ${g.inventory[id]}</small></div>`).join("");
+ document.getElementById("shop").innerHTML=Object.entries(items).map(([id,v])=>
+ `<div class="row" style="font-size:12px;margin:10px 0"><span>${v[1]} ${v[0]} × 5</span><button class="action" style="width:auto;margin:0" onclick="buyStock('${id}')">${money(v[2]*5)}</button></div>`).join("");
+ document.getElementById("upgradeList").innerHTML=upgrades.map(u=>{
+ let lv=g.upgrades[u.id],cost=u.costs[lv]||0;
+ return `<div class="card"><div class="row"><b>${u.emoji} ${u.name}</b><b>Lv.${lv}/4</b></div><p style="font-size:12px">${u.desc}</p><div class="bar"><div class="fill" style="width:${lv*25}%"></div></div><button class="action" onclick="buyUpgrade('${u.id}')" ${lv>=4?"disabled":""}>${lv>=4?"LEVEL MAKSIMAL":"Upgrade "+money(cost)}</button></div>`;
  }).join("");
 
- document.getElementById("inventory").innerHTML=
-  Object.entries(items).map(([id,v])=>`
-   <div class="item">
-    <span class="emoji">${v[1]}</span>
-    <strong>${v[0]}</strong>
-    <small>Stok: ${game.inventory[id]}</small>
-   </div>`).join("");
-
- document.getElementById("shop").innerHTML=
-  Object.entries(items).map(([id,v])=>`
-   <div class="row" style="margin:10px 0;font-size:12px">
-    <span>${v[1]} ${v[0]} × 5</span>
-    <button class="action" style="width:auto;margin:0"
-     onclick="buyStock('${id}')">${money(v[2]*5)}</button>
-   </div>`).join("");
-
- document.getElementById("upgradeList").innerHTML=
-  upgrades.map(up=>{
-   const level=game.upgrades[up.id];
-   const max=level>=up.max;
-   const cost=up.costs[level]||0;
-   return `<div class="card">
-    <div class="row">
-     <strong>${up.emoji} ${up.name}</strong>
-     <strong>Lv.${level}/${up.max}</strong>
-    </div>
-    <p style="font-size:12px;color:#c9b99e">${up.desc}</p>
-    <div class="bar"><div class="fill" style="width:${level/up.max*100}%"></div></div>
-    <button class="action" onclick="buyUpgrade('${up.id}')"
-     ${max?"disabled":""}>
-     ${max?"LEVEL MAKSIMAL":"Upgrade - "+money(cost)}
-    </button>
-   </div>`;
-  }).join("");
-
- document.getElementById("tuitionText").textContent=
-  money(game.paid)+" / "+money(game.tuition);
- document.getElementById("tuitionBar").style.width=
-  Math.min(100,game.paid/game.tuition*100)+"%";
- document.getElementById("tuitionPercent").textContent=
-  Math.floor(game.paid/game.tuition*100)+"% terkumpul";
- document.getElementById("balance").textContent=money(game.money);
- document.getElementById("savings").textContent=money(game.savings);
- document.getElementById("income").textContent=money(game.income);
- document.getElementById("expense").textContent=money(game.expense);
- document.getElementById("logs").innerHTML=
-  game.logs.map(x=>"• "+x).join("<br>");
-
- if(game.paid>=game.tuition){
-  document.getElementById("story").textContent=
-   "Perjuanganmu membuahkan hasil! UKT berhasil dibayar. Sekarang kamu bisa mengembangkan warkop dan melanjutkan perjalanan kuliah.";
- }else if(game.day>=5){
-  document.getElementById("story").textContent=
-   "Hari demi hari berlalu. Pelanggan mulai mengenal warkopmu. Jangan menyerah, uang UKT masih harus dikumpulkan!";
- }
+ document.getElementById("grade").textContent=g.grade;
+ document.getElementById("gradeBar").style.width=g.grade+"%";
+ document.getElementById("preparation").textContent=g.preparation;
+ document.getElementById("prepBar").style.width=Math.min(100,g.preparation)+"%";
+ document.getElementById("attendanceTotal").textContent=g.attendance;
+ document.getElementById("tuitionText").textContent=money(g.paid)+" / "+money(g.tuition);
+ document.getElementById("tuitionBar").style.width=Math.min(100,g.paid/g.tuition*100)+"%";
+ document.getElementById("tuitionPercent").textContent=Math.floor(g.paid/g.tuition*100)+"% terkumpul";
+ document.getElementById("balance").textContent=money(g.money);
+ document.getElementById("savings").textContent=money(g.savings);
+ document.getElementById("income").textContent=money(g.income);
+ document.getElementById("expense").textContent=money(g.expense);
+ document.getElementById("logs").innerHTML=g.logs.map(x=>"• "+x).join("<br>");
  save();
 }
-if(!game.order&&game.open)newCustomer();
 render();
 </script>
 </body>
