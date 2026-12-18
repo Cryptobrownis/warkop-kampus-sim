@@ -3,224 +3,341 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#171323">
-<title>Warkop Akhir Bulan - Campus Life</title>
+<title>Warkop Akhir Bulan - Campus Life Simulator</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#171323;color:#f7e8cd;font-family:system-ui,sans-serif}
+body{
+ margin:0;background:#171323;color:#f8e8ce;
+ font-family:Arial, sans-serif;
+}
 button{font:inherit;cursor:pointer}
-.game{max-width:520px;margin:auto;min-height:100vh;background:#211a29;overflow:hidden}
-header{position:sticky;top:0;z-index:10;background:#171323;padding:12px 8px;display:flex;justify-content:space-around;border-bottom:1px solid #806448}
+.game{
+ max-width:520px;min-height:100vh;margin:auto;
+ background:#211a29;overflow:hidden;
+}
+header{
+ position:sticky;top:0;z-index:20;
+ display:grid;grid-template-columns:repeat(4,1fr);
+ background:#171323;padding:11px 4px;
+ border-bottom:1px solid #806448;
+}
 .stat{text-align:center;font-size:10px;color:#c9b99e}
-.stat b{display:block;font-size:15px;color:#ffe3ad}
-.scene{height:340px;position:relative;overflow:hidden;background:linear-gradient(#333b62,#d49c79);transition:background 1s}
-.scene.night{background:linear-gradient(#171a36,#51435f 70%,#252237)}
-.scene.classroom{background:linear-gradient(#87b8d5,#dce7d9)}
-.scene.room{background:linear-gradient(#e2b27f,#745b63)}
-.scene.sleep{background:linear-gradient(#11172d,#29223c)}
-.bg-building{position:absolute;bottom:65px;width:100%;height:145px;background:repeating-linear-gradient(90deg,#343044 0 65px,#51435a 66px 70px);clip-path:polygon(0 30%,15% 30%,15% 0,35% 20%,35% 35%,55% 5%,70% 30%,100% 15%,100% 100%,0 100%)}
-.scene.classroom .bg-building{height:240px;bottom:0;background:linear-gradient(90deg,#d3bc91 0 10%,#e9d5ae 10% 90%,#c6a980 90%);clip-path:none}
-.scene.room .bg-building,.scene.sleep .bg-building{height:220px;bottom:0;background:#705b55;clip-path:none}
-.scene-title{position:absolute;top:20px;left:0;right:0;text-align:center;font-size:19px;font-weight:bold;text-shadow:1px 2px 4px #30212a;letter-spacing:1px}
-.scene.classroom .scene-title,.scene.room .scene-title{color:#49352e;text-shadow:none}
-.visual{position:absolute;left:0;right:0;bottom:35px;text-align:center;font-size:75px;animation:bob 2s infinite ease-in-out}
-.visual .secondary{font-size:45px}
-.scene.classroom .visual{bottom:42px}
-.scene.sleep .visual{bottom:55px}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-@keyframes blink{0%,90%,100%{opacity:1}95%{opacity:.5}}
-@keyframes rain{to{background-position:0 100px}}
-.scene:after{content:"";position:absolute;bottom:0;width:100%;height:30px;background:#473b3c;opacity:.65}
-.scene.classroom:after{background:#9e815e}
-.scene.sleep:after{background:#171426}
-.scene.room:after{background:#513b39}
-.scene-caption{position:absolute;z-index:2;bottom:5px;left:0;right:0;text-align:center;font-size:11px}
-.story{margin:12px;padding:13px;background:#171323;border:1px solid #806d9c;border-radius:13px;font-size:13px;line-height:1.6;font-style:italic}
+.stat strong{display:block;font-size:15px;color:#ffe3ad;margin-top:4px}
+
+.scene{
+ height:320px;position:relative;overflow:hidden;
+ background:linear-gradient(#272c4c,#c58d78);
+ transition:background 1s;
+}
+.scene.shop{
+ background:linear-gradient(#11152e,#51435e 70%,#242136);
+}
+.scene.class{
+ background:linear-gradient(#88b6d3,#e7d7b7);
+}
+.scene.free{
+ background:linear-gradient(#dcae80,#775a59);
+}
+.scene.sleep{
+ background:linear-gradient(#10172d,#29223c);
+}
+.scene.exam{
+ background:linear-gradient(#91b8ce,#d8d8c9);
+}
+.building{
+ position:absolute;bottom:30px;width:100%;height:170px;
+ background:repeating-linear-gradient(90deg,#393247 0 65px,#51435b 66px 72px);
+ clip-path:polygon(0 30%,15% 30%,15% 0,35% 20%,35% 35%,55% 5%,70% 30%,100% 15%,100% 100%,0 100%);
+}
+.scene.class .building,.scene.exam .building{
+ bottom:0;height:240px;background:#d9c7a6;clip-path:none;
+}
+.scene.free .building,.scene.sleep .building{
+ bottom:0;height:230px;background:#735d55;clip-path:none;
+}
+.scene-title{
+ position:absolute;top:17px;width:100%;text-align:center;
+ font-weight:bold;font-size:19px;letter-spacing:2px;
+ text-shadow:1px 2px 4px #171323;z-index:2;
+}
+.scene.class .scene-title,.scene.exam .scene-title,
+.scene.free .scene-title{color:#49352e;text-shadow:none}
+.visual{
+ position:absolute;bottom:40px;width:100%;
+ text-align:center;font-size:70px;z-index:2;
+ animation:bob 2s infinite ease-in-out;
+}
+.scene.class .visual,.scene.exam .visual{bottom:50px}
+.scene.sleep .visual{bottom:50px}
+@keyframes bob{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-7px)}
+}
+@keyframes steam{
+ 0%{opacity:.2;transform:translateY(10px)}
+ 100%{opacity:1;transform:translateY(-10px)}
+}
+.caption{
+ position:absolute;bottom:7px;width:100%;
+ text-align:center;font-size:11px;z-index:3;
+}
+.scene.class .caption,.scene.exam .caption,.scene.free .caption{color:#49352e}
+.weather{
+ position:absolute;top:55px;right:15px;font-size:20px;
+}
+.story{
+ margin:12px;padding:13px;background:#171323;
+ border:1px solid #806d9c;border-radius:12px;
+ font-size:13px;line-height:1.6;font-style:italic;
+}
 .panel{padding:12px}
-.card{background:#302536;border:1px solid #70553e;border-radius:12px;padding:12px;margin-bottom:10px}
-.title{font-weight:bold;color:#ffdda5;margin:8px 0 12px}
+.title{font-weight:bold;color:#ffdda5;margin:10px 0}
+.card{
+ background:#302536;border:1px solid #70553e;
+ border-radius:12px;padding:12px;margin-bottom:11px;
+}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.customer{background:#f5e6ca;color:#39291f;border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center}
-.avatar{font-size:34px}
+.badge{background:#514050;padding:5px 9px;border-radius:20px;font-size:10px}
+.customer{
+ background:#f5e6ca;color:#39291f;border-radius:12px;
+ padding:12px;display:flex;gap:12px;align-items:center;
+}
+.avatar{font-size:36px}
 .customer small{color:#80624b}
-.order{font-weight:bold;font-size:16px}
+.order{font-size:16px;font-weight:bold;margin:4px 0}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.item{background:#f5e7cc;color:#3d2c22;border:2px solid #b58a5b;border-radius:11px;padding:9px 3px;text-align:center;min-height:85px}
+.item{
+ background:#f5e7cc;color:#3d2c22;
+ border:2px solid #b58a5b;border-radius:11px;
+ padding:10px 3px;text-align:center;min-height:88px;
+}
 .item span{font-size:27px;display:block}
-.item strong{font-size:11px;display:block}
+.item strong{font-size:11px;display:block;margin:5px 0}
 .item small{font-size:10px}
-.item:disabled{opacity:.4}
-.action{background:#a36c37;color:white;border:0;border-radius:9px;padding:11px;width:100%;font-weight:bold;margin-top:8px}
+.item:disabled{opacity:.42}
+.action{
+ background:#a36c37;color:white;border:0;
+ border-radius:9px;padding:11px;width:100%;
+ font-weight:bold;margin-top:8px;
+}
 .secondary{background:#574456}
 .action:disabled{opacity:.4}
-.bar{height:9px;border-radius:10px;background:#554253;overflow:hidden;margin:7px 0}
+.bar{
+ height:9px;border-radius:10px;background:#554253;
+ overflow:hidden;margin:7px 0;
+}
 .fill{height:100%;background:#d6a95e;transition:width .3s}
-.page{display:none;padding-bottom:18px}
+.page{display:none;padding-bottom:20px}
 .page.active{display:block}
-.tabs{position:sticky;bottom:0;z-index:10;background:#171323;border-top:1px solid #765b46;display:grid;grid-template-columns:repeat(5,1fr)}
+.tabs{
+ position:sticky;bottom:0;z-index:20;
+ background:#171323;border-top:1px solid #765b46;
+ display:grid;grid-template-columns:repeat(5,1fr);
+}
 .tab{background:none;border:0;color:#c8b69e;padding:10px 1px;font-size:10px}
 .tab.active{color:#ffd48b;background:#35283a}
-.notice{display:none;position:fixed;z-index:20;bottom:75px;left:50%;transform:translateX(-50%);background:#f3dfb9;color:#30241e;padding:12px 16px;border-radius:12px;width:max-content;max-width:90%;font-size:13px}
+.notice{
+ display:none;position:fixed;z-index:50;
+ bottom:75px;left:50%;transform:translateX(-50%);
+ background:#f3dfb9;color:#30241e;padding:12px 16px;
+ border-radius:12px;width:max-content;max-width:90%;
+ font-size:13px;text-align:center;
+}
 .log{font-size:12px;line-height:1.8;max-height:180px;overflow:auto;color:#d4c4a9}
-.choice{display:block;width:100%;padding:12px;text-align:left;background:#f4e4c8;color:#39291f;border:2px solid #b58a5b;border-radius:9px;margin:7px 0}
-.exam{background:#f5e6ca;color:#382b26;border-radius:12px;padding:15px}
-.exam h3{margin-top:0}
-.badge{font-size:11px;background:#514050;border-radius:20px;padding:5px 9px}
+.choice{
+ display:block;width:100%;padding:12px;text-align:left;
+ background:#f4e4c8;color:#39291f;
+ border:2px solid #b58a5b;border-radius:9px;margin:7px 0;
+}
+.recipe{
+ background:#f5e6ca;color:#39291f;
+ border-radius:12px;padding:12px;margin-top:10px;
+}
+.recipe .bar{background:#d7c6aa}
+.recipe .fill{background:#9c7545}
+.small{font-size:12px;color:#c9b99e;line-height:1.6}
 </style>
 </head>
+
 <body>
 <div class="game">
 
 <header>
- <div class="stat">🕒 JAM<b id="clock">07:00</b></div>
- <div class="stat">💰 UANG<b id="money">Rp100.000</b></div>
- <div class="stat">📅 HARI<b id="day">1</b></div>
- <div class="stat">⚡ ENERGI<b id="energy">100%</b></div>
+ <div class="stat">🕒 JAM<strong id="clock">07:00</strong></div>
+ <div class="stat">💰 UANG<strong id="money">Rp100.000</strong></div>
+ <div class="stat">📅 HARI<strong id="day">1</strong></div>
+ <div class="stat">⚡ ENERGI<strong id="energy">100%</strong></div>
 </header>
 
-<div class="scene night" id="scene">
- <div class="bg-building"></div>
- <div class="scene-title" id="sceneTitle">WARKOP KAMPUS</div>
- <div class="visual" id="visual">☕ 🪑 🏮</div>
- <div class="scene-caption" id="caption">Warung kecil perjuangan seorang mahasiswa</div>
+<!-- VISUAL AKTIVITAS -->
+<div class="scene free" id="scene">
+ <div class="building"></div>
+ <div class="scene-title" id="sceneTitle">KAMAR KOS</div>
+ <div class="weather" id="weather">☀️</div>
+ <div class="visual" id="visual">🧑‍🎓 📖 💻</div>
+ <div class="caption" id="caption">Waktu pribadi mahasiswa</div>
 </div>
 
 <div class="story" id="story"></div>
 
-<!-- HOME -->
+<!-- AKTIVITAS -->
 <section class="page active" id="home">
- <div class="panel">
-  <div class="row title">
-   <span id="activityName">☕ Warkop</span>
-   <span class="badge" id="activityStatus">Buka</span>
-  </div>
+<div class="panel">
 
-  <div id="warungUI">
-   <div class="title">👨‍🍳 Pesanan pelanggan</div>
-   <div class="customer">
-    <div class="avatar" id="avatar">🧑‍🎓</div>
-    <div>
-     <small id="customerType">Mahasiswa</small>
-     <div class="order" id="order">Belum ada pesanan</div>
-     <small id="customerNote">Menunggu pelanggan</small>
-    </div>
-   </div>
-   <div class="title">🥤 Menu minuman dan makanan</div>
-   <div class="grid" id="products"></div>
-   <div class="card" style="margin-top:12px">
-    <div class="row"><b>🔥 Kompor & termos</b><span id="equipment">Lv.1</span></div>
-    <p style="font-size:12px">Air panas: <span id="water">100</span>%</p>
-    <div class="bar"><div class="fill" id="waterBar"></div></div>
-    <button class="action secondary" onclick="refillWater()">♨️ Isi ulang termos</button>
+ <div class="row title">
+  <span id="activityName">Aktivitas</span>
+  <span class="badge" id="activityStatus">Berlangsung</span>
+ </div>
+
+ <!-- WARKOP -->
+ <div id="shopUI" style="display:none">
+  <div class="title">👨‍🍳 Pelanggan</div>
+  <div class="customer">
+   <div class="avatar" id="avatar">🧑‍🎓</div>
+   <div>
+    <small id="customerType">Mahasiswa</small>
+    <div class="order" id="order">Memesan kopi</div>
+    <small id="customerNote">Silakan layani pelanggan.</small>
    </div>
   </div>
 
-  <div id="classUI" style="display:none">
-   <div class="card">
-    <b>📚 Mata kuliah hari ini</b>
-    <h3 id="subject">Pengantar Ilmu Komunikasi</h3>
-    <p id="lectureText" style="font-size:13px">Dosen sedang menjelaskan materi di depan kelas.</p>
-    <div class="row"><span>Partisipasi kuliah</span><b id="attendance">0%</b></div>
-    <div class="bar"><div class="fill" id="attendanceBar"></div></div>
-    <button class="action" onclick="studyClass()">Ikuti perkuliahan 📖</button>
-   </div>
+  <div class="recipe" id="recipe">
+   <b>🧾 Daftar bahan pesanan</b>
+   <p id="recipeName"></p>
+   <div class="bar"><div class="fill" id="recipeBar"></div></div>
+   <small id="recipeProgress"></small>
   </div>
 
-  <div id="freeUI" style="display:none">
-   <div class="card">
-    <b>🏠 Waktu pribadi</b>
-    <p style="font-size:13px">Kamu memiliki waktu sebelum warkop dibuka. Gunakan untuk belajar, mengerjakan tugas atau beristirahat.</p>
-    <button class="action" onclick="study()">📖 Belajar untuk ujian</button>
-    <button class="action secondary" onclick="assignment()">📝 Kerjakan tugas kampus</button>
-    <button class="action secondary" onclick="rest()">😴 Istirahat sebentar</button>
-   </div>
-  </div>
+  <div class="title">🥤 Pilih bahan untuk diracik</div>
+  <div class="grid" id="ingredients"></div>
 
-  <div id="sleepUI" style="display:none">
-   <div class="card">
-    <b>🌙 Saatnya tidur</b>
-    <p style="font-size:13px">Tubuhmu perlu istirahat setelah kuliah dan bekerja. Energi akan pulih saat tidur.</p>
-    <button class="action" onclick="sleepNow()">Tidur sampai pagi 🛏️</button>
-   </div>
-  </div>
-
-  <div id="examUI" style="display:none">
-   <div class="exam">
-    <h3>📝 UJIAN KAMPUS</h3>
-    <p id="examDescription">Ujian semester dimulai.</p>
-    <div id="examQuestion"></div>
-    <div id="examResult"></div>
-   </div>
-  </div>
-
-  <div class="card">
-   <div class="row"><b>⏰ Waktu permainan</b><b id="timeText">07:00</b></div>
-   <button class="action" onclick="advanceTime()">Lanjutkan waktu +30 menit ⏩</button>
+  <div class="card" style="margin-top:12px">
+   <div class="row"><b>🔥 Peralatan warkop</b><span id="equipment"></span></div>
+   <p class="small">Air panas: <b id="water">100%</b></p>
+   <div class="bar"><div class="fill" id="waterBar"></div></div>
+   <button class="action secondary" onclick="refillWater()">♨️ Isi ulang termos</button>
   </div>
  </div>
+
+ <!-- KULIAH -->
+ <div id="classUI" style="display:none">
+  <div class="card">
+   <b>📚 PERKULIAHAN BERLANGSUNG</b>
+   <h3 id="subject">Pengantar Ilmu Komunikasi</h3>
+   <p class="small" id="lectureText">Dosen sedang mengajar.</p>
+   <div class="row"><span>Materi perkuliahan</span><b id="classProgress">0%</b></div>
+   <div class="bar"><div class="fill" id="classBar"></div></div>
+   <p class="small">Kegiatan berlangsung otomatis. Kamu tidak perlu menekan tombol waktu.</p>
+  </div>
+ </div>
+
+ <!-- WAKTU BEBAS -->
+ <div id="freeUI" style="display:none">
+  <div class="card">
+   <b>🏠 WAKTU PRIBADI</b>
+   <p class="small">Gunakan waktu ini untuk mempersiapkan kuliah, membeli bahan warkop, dan memulihkan energi.</p>
+   <button class="action" onclick="study()">📖 Belajar untuk ujian</button>
+   <button class="action secondary" onclick="assignment()">📝 Kerjakan tugas</button>
+   <button class="action secondary" onclick="rest()">😴 Istirahat</button>
+  </div>
+ </div>
+
+ <!-- TIDUR -->
+ <div id="sleepUI" style="display:none">
+  <div class="card">
+   <b>🌙 WAKTU TIDUR</b>
+   <p class="small">Kamu sedang beristirahat. Waktu akan berjalan otomatis sampai pukul 08.00.</p>
+   <div class="row"><span>Pemulihan energi</span><b id="sleepEnergy">100%</b></div>
+   <div class="bar"><div class="fill" id="sleepBar"></div></div>
+  </div>
+ </div>
+
+ <!-- UJIAN -->
+ <div id="examUI" style="display:none">
+  <div class="card" style="background:#f5e6ca;color:#39291f">
+   <h3>📝 UJIAN KAMPUS</h3>
+   <p id="examDescription">Hari ujian telah tiba.</p>
+   <div id="examQuestion"></div>
+   <div id="examResult"></div>
+  </div>
+ </div>
+
+ <div class="card">
+  <div class="row"><b>⏰ Waktu aktivitas</b><b id="timeText">07:00</b></div>
+  <p class="small">Kuliah dan tidur berlangsung otomatis. Tombol percepat hanya tersedia saat waktu pribadi.</p>
+  <button class="action secondary" id="fastButton" onclick="fastForward()">⏩ Percepat 30 menit</button>
+ </div>
+
+</div>
 </section>
 
-<!-- STOCK -->
+<!-- STOK -->
 <section class="page" id="stock">
- <div class="panel">
-  <div class="title">📦 Persediaan bahan</div>
-  <div class="grid" id="inventory"></div>
-  <div class="card">
-   <b>🛒 Toko bahan baku</b>
-   <div id="shop"></div>
-  </div>
+<div class="panel">
+ <div class="title">📦 Persediaan bahan</div>
+ <div class="grid" id="inventory"></div>
+ <div class="card">
+  <b>🛒 Toko bahan baku</b>
+  <p class="small">Setiap pembelian berisi 5 unit.</p>
+  <div id="shop"></div>
  </div>
+</div>
 </section>
 
 <!-- UPGRADE -->
 <section class="page" id="upgrade">
- <div class="panel">
-  <div class="title">🔧 Pengembangan warkop</div>
-  <div id="upgradeList"></div>
- </div>
+<div class="panel">
+ <div class="title">🔧 Upgrade warkop</div>
+ <div id="upgradeList"></div>
+</div>
 </section>
 
-<!-- CAMPUS -->
+<!-- KAMPUS -->
 <section class="page" id="campus">
- <div class="panel">
-  <div class="title">🎓 Akademik kampus</div>
-  <div class="card">
-   <div class="row"><b>Nilai akademik</b><b id="grade">0</b></div>
-   <div class="bar"><div class="fill" id="gradeBar"></div></div>
-   <div class="row"><span>Persiapan ujian</span><b id="preparation">0</b></div>
-   <div class="bar"><div class="fill" id="prepBar"></div></div>
-   <div class="row"><span>Kehadiran</span><b id="attendanceTotal">0</b></div>
-   <p style="font-size:12px;color:#c9b99e">Ujian berlangsung setiap hari ke-7, ke-14, ke-21, dan seterusnya pada pukul 08.00–13.00.</p>
-  </div>
-  <div class="card">
-   <b>📚 Jadwal kuliah</b>
-   <p style="font-size:13px">Senin–Jumat: 08.00–13.00</p>
-   <p style="font-size:13px">Sabtu–Minggu: waktu bebas akademik.</p>
-  </div>
+<div class="panel">
+ <div class="title">🎓 Akademik kampus</div>
+ <div class="card">
+  <div class="row"><b>Nilai akademik</b><b id="grade">0</b></div>
+  <div class="bar"><div class="fill" id="gradeBar"></div></div>
+  <div class="row"><span>Persiapan ujian</span><b id="preparation">0</b></div>
+  <div class="bar"><div class="fill" id="prepBar"></div></div>
+  <div class="row"><span>Kehadiran kuliah</span><b id="attendanceTotal">0</b></div>
  </div>
+ <div class="card">
+  <b>📚 Jadwal kampus</b>
+  <p class="small">Senin–Jumat: 08.00–13.00</p>
+  <p class="small">Sabtu–Minggu: waktu bebas.</p>
+  <p class="small">Ujian: setiap hari ke-7 dan kelipatannya.</p>
+ </div>
+</div>
 </section>
 
-<!-- FINANCE -->
+<!-- KEUANGAN -->
 <section class="page" id="finance">
- <div class="panel">
-  <div class="title">💰 Keuangan mahasiswa</div>
-  <div class="card">
-   <small>Target UKT semester</small>
-   <h2 id="tuitionText">Rp0 / Rp3.500.000</h2>
-   <div class="bar"><div class="fill" id="tuitionBar"></div></div>
-   <p id="tuitionPercent">0% terkumpul</p>
-   <button class="action" onclick="payTuition()">Bayar UKT 🎓</button>
-  </div>
-  <div class="card">
-   <div class="row"><span>Saldo usaha</span><b id="balance"></b></div>
-   <div class="row"><span>Tabungan UKT</span><b id="savings"></b></div>
-   <div class="row"><span>Pendapatan</span><b id="income"></b></div>
-   <div class="row"><span>Pengeluaran</span><b id="expense"></b></div>
-  </div>
-  <div class="card"><b>📖 Riwayat aktivitas</b><div class="log" id="logs"></div></div>
-  <button class="action secondary" onclick="resetGame()">Reset permainan</button>
+<div class="panel">
+ <div class="title">💰 Keuangan mahasiswa</div>
+ <div class="card">
+  <small>Target pembayaran UKT</small>
+  <h2 id="tuitionText">Rp0 / Rp3.500.000</h2>
+  <div class="bar"><div class="fill" id="tuitionBar"></div></div>
+  <p id="tuitionPercent" class="small">0% terkumpul</p>
+  <button class="action" onclick="payTuition()">Bayar UKT 🎓</button>
  </div>
+ <div class="card">
+  <div class="row"><span>Saldo usaha</span><b id="balance"></b></div>
+  <div class="row"><span>Tabungan UKT</span><b id="savings"></b></div>
+  <div class="row"><span>Pendapatan</span><b id="income"></b></div>
+  <div class="row"><span>Pengeluaran</span><b id="expense"></b></div>
+ </div>
+ <div class="card">
+  <b>📖 Catatan aktivitas</b>
+  <div class="log" id="logs"></div>
+ </div>
+ <button class="action secondary" onclick="resetGame()">Reset permainan</button>
+</div>
 </section>
 
 <nav class="tabs">
@@ -230,37 +347,68 @@ header{position:sticky;top:0;z-index:10;background:#171323;padding:12px 8px;disp
  <button class="tab" onclick="page('campus',this)">🎓<br>Kampus</button>
  <button class="tab" onclick="page('finance',this)">💰<br>Uang</button>
 </nav>
+
 </div>
 <div class="notice" id="notice"></div>
 
 <script>
+// ======================================
+// 1. DATA PERMAINAN
+// ======================================
+
 const initial={
  money:100000,savings:0,income:0,expense:0,
- tuition:3500000,paid:0,day:1,hour:7,minute:0,
- energy:100,water:100,open:true,
- inventory:{coffee:15,sugar:20,milk:10,tea:10,noodle:10,egg:5,ice:10,ginger:5},
+ tuition:3500000,paid:0,
+ day:1,hour:7,minute:0,
+ energy:100,water:100,
+ inventory:{
+  coffee:15,sugar:20,milk:10,tea:10,
+  noodle:10,egg:5,ice:10,ginger:5
+ },
  upgrades:{thermos:1,glass:1,stove:1,tables:1},
  preparation:0,grade:0,attendance:0,
- classProgress:0,order:null,served:0,
- examDone:false,examStarted:false,examIndex:0,examScore:0,
- assignmentCount:0,logs:["Hari pertama: Kamu mulai merintis warkop."],
+ classProgress:0,
+ order:null,served:0,
+ examDone:false,examStarted:false,
+ examIndex:0,examScore:0,
+ examResult:null,
+ logs:["Hari pertama: Warkop resmi dibuka."]
 };
+
 let g;
-try{g=JSON.parse(localStorage.getItem("warkopV2"))||structuredClone(initial)}
-catch(e){g=structuredClone(initial)}
+try{
+ g=JSON.parse(localStorage.getItem("warkopV3"))||structuredClone(initial);
+}catch(e){g=structuredClone(initial)}
 
 const items={
- coffee:["Kopi","☕",2500],sugar:["Gula","🧂",1000],
- milk:["Susu","🥛",3000],tea:["Teh","🍵",2000],
- noodle:["Mi instan","🍜",3000],egg:["Telur","🥚",2500],
- ice:["Es batu","🧊",1000],ginger:["Jahe","🫚",2000]
+ coffee:["Kopi","☕",2500],
+ sugar:["Gula","🧂",1000],
+ milk:["Susu","🥛",3000],
+ tea:["Teh","🍵",2000],
+ noodle:["Mi instan","🍜",3000],
+ egg:["Telur","🥚",2500],
+ ice:["Es batu","🧊",1000],
+ ginger:["Jahe","🫚",2000]
+};
+
+const ingredientInfo={
+ coffee:["☕","Kopi"],
+ sugar:["🧂","Gula"],
+ milk:["🥛","Susu"],
+ tea:["🍵","Teh"],
+ noodle:["🍜","Mi instan"],
+ egg:["🥚","Telur"],
+ ice:["🧊","Es batu"],
+ ginger:["🫚","Jahe"],
+ water:["♨️","Air panas"]
 };
 
 const products=[
- {id:"coffee",name:"Kopi Hitam",emoji:"☕",price:8000,recipe:{coffee:1,sugar:1},water:10},
+ {id:"coffee",name:"Kopi Manis",emoji:"☕",price:8000,recipe:{coffee:1,sugar:1},water:10},
  {id:"milk",name:"Kopi Susu",emoji:"🥛",price:12000,recipe:{coffee:1,milk:1,sugar:1},water:10},
+ {id:"black",name:"Kopi Hitam",emoji:"☕",price:7000,recipe:{coffee:1},water:10},
  {id:"tea",name:"Teh Manis",emoji:"🍵",price:7000,recipe:{tea:1,sugar:1},water:10},
- {id:"icedtea",name:"Es Teh",emoji:"🧊",price:9000,recipe:{tea:1,sugar:1,ice:1},water:5},
+ {id:"icedtea",name:"Es Teh Manis",emoji:"🧊",price:9000,recipe:{tea:1,sugar:1,ice:1},water:5},
  {id:"noodle",name:"Mi Goreng",emoji:"🍜",price:12000,recipe:{noodle:1},water:15,cook:true},
  {id:"soup",name:"Mi Kuah",emoji:"🍲",price:12000,recipe:{noodle:1},water:20,cook:true},
  {id:"egg",name:"Mi Telur",emoji:"🍳",price:16000,recipe:{noodle:1,egg:1},water:20,cook:true},
@@ -268,10 +416,10 @@ const products=[
 ];
 
 const upgrades=[
- {id:"thermos",name:"Termos air panas",emoji:"🫖",desc:"Menambah kapasitas air.",costs:[0,30000,75000,150000]},
- {id:"glass",name:"Gelas dan mangkuk",emoji:"🥛",desc:"Menambah kenyamanan pelayanan.",costs:[0,25000,60000,120000]},
- {id:"stove",name:"Kompor",emoji:"🔥",desc:"Meningkatkan fasilitas memasak.",costs:[0,50000,100000,200000]},
- {id:"tables",name:"Meja pelanggan",emoji:"🪑",desc:"Menambah kapasitas pelanggan.",costs:[0,40000,90000,180000]}
+ {id:"thermos",name:"Termos air panas",emoji:"🫖",desc:"Menambah kapasitas termos.",costs:[0,30000,75000,150000]},
+ {id:"glass",name:"Gelas dan mangkuk",emoji:"🥛",desc:"Meningkatkan kapasitas peralatan.",costs:[0,25000,60000,120000]},
+ {id:"stove",name:"Kompor",emoji:"🔥",desc:"Membuka menu mi telur pada level 2.",costs:[0,50000,100000,200000]},
+ {id:"tables",name:"Meja pelanggan",emoji:"🪑",desc:"Meningkatkan kapasitas pelayanan.",costs:[0,40000,90000,180000]}
 ];
 
 const subjects=[
@@ -291,267 +439,813 @@ const questions=[
  {q:"Apa yang dimaksud umpan balik?",a:["Balasan pesan","Biaya kuliah","Judul buku"],correct:0}
 ];
 
-function money(n){return "Rp"+Math.floor(n).toLocaleString("id-ID")}
-function save(){localStorage.setItem("warkopV2",JSON.stringify(g))}
-function log(t){g.logs.unshift("Hari "+g.day+": "+t);g.logs=g.logs.slice(0,40)}
-function note(t){
- let e=document.getElementById("notice");e.textContent=t;e.style.display="block";
- setTimeout(()=>e.style.display="none",2300);
+// ======================================
+// 2. FUNGSI DASAR
+// ======================================
+
+function money(n){
+ return "Rp"+Math.floor(n).toLocaleString("id-ID");
 }
+
+function save(){
+ localStorage.setItem("warkopV3",JSON.stringify(g));
+}
+
+function log(t){
+ g.logs.unshift("Hari "+g.day+": "+t);
+ g.logs=g.logs.slice(0,50);
+}
+
+function notify(t){
+ const el=document.getElementById("notice");
+ el.textContent=t;
+ el.style.display="block";
+ clearTimeout(window.noticeTimer);
+ window.noticeTimer=setTimeout(()=>el.style.display="none",2300);
+}
+
 function page(id,b){
  document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
  document.getElementById(id).classList.add("active");
- b.classList.add("active");render();
+ b.classList.add("active");
+ render();
 }
+
+function isWeekend(){
+ return g.day%7===6 || g.day%7===0;
+}
+
+// ======================================
+// 3. SISTEM AKTIVITAS
+// ======================================
+
 function activity(){
- if(g.hour>=8&&g.hour<13){
-  if(g.day%7===0)return "exam";
-  if(g.day%7!==6&&g.day%7!==0)return "class";
-  return "free";
+
+ if(g.hour>=8 && g.hour<13){
+
+  if(!isWeekend() && g.day%7===0)return "exam";
+
+  if(!isWeekend())return "class";
  }
- if(g.hour>=13&&g.hour<18)return "free";
- if(g.hour>=18&&g.hour<24)return "shop";
+
+ if(g.hour>=13 && g.hour<18)return "free";
+
+ if(g.hour>=18 && g.hour<24)return "shop";
+
  return "sleep";
 }
+
+// ======================================
+// 4. SISTEM PELANGGAN
+// ======================================
+
 function newCustomer(){
- if(g.order||!g.open)return;
- let p=products.filter(x=>x.id!=="egg"||g.upgrades.stove>=2);
- let chosen=p[Math.floor(Math.random()*p.length)];
- let names=["Mahasiswa","Anak kos","Pengemudi ojol","Pegawai","Mahasiswa tingkat akhir"];
- let faces=["🧑‍🎓","👨‍🎓","🛵","👨‍💼","👩‍🎓"];
- let i=Math.floor(Math.random()*names.length);
- g.order={product:chosen.id,name:names[i],face:faces[i]};
+
+ if(g.order || activity()!=="shop")return;
+
+ const available=products.filter(p=>{
+  if(p.id==="egg" && g.upgrades.stove<2)return false;
+  return true;
+ });
+
+ const p=available[Math.floor(Math.random()*available.length)];
+
+ const names=[
+  "Mahasiswa","Anak kos","Pengemudi ojol",
+  "Pegawai kantor","Mahasiswa tingkat akhir"
+ ];
+
+ const faces=["🧑‍🎓","👨‍🎓","🛵","👨‍💼","👩‍🎓"];
+
+ const i=Math.floor(Math.random()*names.length);
+
+ g.order={
+  product:p.id,
+  name:names[i],
+  face:faces[i],
+  selected:[]
+ };
+
+ log(names[i]+" datang memesan "+p.name+".");
 }
-function serve(id){
- if(activity()!=="shop"||!g.order)return;
- if(g.order.product!==id){note("Pesanan pelanggan tidak sesuai!");return}
- let p=products.find(x=>x.id===id);
- if(p.cook&&g.upgrades.stove<1){note("Belum memiliki kompor.");return}
- for(let k in p.recipe){
-  if(g.inventory[k]<p.recipe[k]){note("Stok "+items[k][0]+" habis!");return}
+
+// ======================================
+// 5. MERACIK PESANAN
+// ======================================
+
+function selectIngredient(id){
+
+ if(activity()!=="shop" || !g.order)return;
+
+ const p=products.find(x=>x.id===g.order.product);
+
+ if(id==="water" && p.cook && g.upgrades.stove<1){
+  notify("Kamu membutuhkan kompor!");
+  return;
  }
- if(g.water<p.water){note("Air termos tidak cukup!");return}
- for(let k in p.recipe)g.inventory[k]-=p.recipe[k];
+
+ const required=[...Object.keys(p.recipe),"water"];
+
+ if(!required.includes(id)){
+  notify("Bahan tidak sesuai pesanan!");
+  return;
+ }
+
+ if(g.order.selected.includes(id)){
+  notify("Bahan sudah dimasukkan!");
+  return;
+ }
+
+ if(id!=="water" && g.inventory[id]<=0){
+  notify("Stok "+items[id][0]+" habis!");
+  return;
+ }
+
+ if(id==="water" && g.water<p.water){
+  notify("Air termos tidak cukup!");
+  return;
+ }
+
+ if(p.cook && g.upgrades.stove<1){
+  notify("Kompor belum tersedia!");
+  return;
+ }
+
+ g.order.selected.push(id);
+
+ notify(ingredientInfo[id][1]+" berhasil ditambahkan.");
+
+ const complete=required.every(
+  x=>g.order.selected.includes(x)
+ );
+
+ if(complete){
+  completeOrder();
+ }
+
+ render();
+}
+
+function completeOrder(){
+
+ if(!g.order)return;
+
+ const p=products.find(x=>x.id===g.order.product);
+
+ for(const key in p.recipe){
+  g.inventory[key]-=p.recipe[key];
+ }
+
  g.water-=p.water;
- let income=p.price+(Math.random()<.2?2000:0);
- g.money+=income;g.income+=income;g.served++;
- log("Menjual "+p.name+" seharga "+money(income));
- g.order=null;g.energy=Math.max(0,g.energy-2);
- note("Pesanan selesai! +"+money(income));
+
+ const earnings=p.price+(Math.random()<0.2?2000:0);
+
+ g.money+=earnings;
+ g.income+=earnings;
+ g.served++;
+ g.energy=Math.max(0,g.energy-2);
+
+ log("Pesanan "+p.name+" selesai. Pendapatan "+money(earnings)+".");
+
+ g.order=null;
+
+ notify("Pesanan selesai! +"+money(earnings));
+
+ // PELANGGAN BERIKUTNYA OTOMATIS
+ newCustomer();
+
  render();
 }
+
+// ======================================
+// 6. STOK DAN PERALATAN
+// ======================================
+
 function refillWater(){
- if(activity()!=="shop"){note("Isi termos saat warkop beroperasi.");return}
- let capacity=100+(g.upgrades.thermos-1)*100;
- let cost=3000;
- if(g.water>=capacity){note("Termos masih penuh.");return}
- if(g.money<cost){note("Uang tidak cukup.");return}
- g.money-=cost;g.expense+=cost;g.water=capacity;
- log("Mengisi ulang termos.");render();
+
+ if(activity()!=="shop"){
+  notify("Isi termos saat warkop buka.");
+  return;
+ }
+
+ const capacity=100+(g.upgrades.thermos-1)*100;
+
+ if(g.water>=capacity){
+  notify("Termos masih penuh.");
+  return;
+ }
+
+ if(g.money<3000){
+  notify("Uang tidak cukup.");
+  return;
+ }
+
+ g.money-=3000;
+ g.expense+=3000;
+ g.water=capacity;
+
+ log("Mengisi ulang termos.");
+ render();
 }
+
 function buyStock(id){
- let cost=items[id][2]*5;
- if(g.money<cost){note("Uang tidak cukup.");return}
- g.money-=cost;g.expense+=cost;g.inventory[id]+=5;
- log("Membeli stok "+items[id][0]+".");render();
+
+ const cost=items[id][2]*5;
+
+ if(g.money<cost){
+  notify("Uang tidak cukup!");
+  return;
+ }
+
+ g.money-=cost;
+ g.expense+=cost;
+ g.inventory[id]+=5;
+
+ log("Membeli stok "+items[id][0]+".");
+ render();
 }
+
 function buyUpgrade(id){
- let u=upgrades.find(x=>x.id===id),level=g.upgrades[id];
- if(level>=4){note("Level maksimal.");return}
- let cost=u.costs[level];
- if(g.money<cost){note("Uang tidak cukup.");return}
- g.money-=cost;g.expense+=cost;g.upgrades[id]++;
- log("Upgrade "+u.name+" ke level "+g.upgrades[id]);render();
-}
-function studyClass(){
- if(activity()!=="class"){note("Bukan jam kuliah.");return}
- if(g.classProgress>=100){note("Materi kuliah hari ini selesai.");return}
- if(g.energy<5){note("Energi terlalu rendah.");return}
- g.classProgress=Math.min(100,g.classProgress+25);
- g.attendance++;
- g.energy-=5;
- g.preparation+=2;
- log("Mengikuti perkuliahan.");
- if(g.classProgress===100)note("Kuliah hari ini selesai!");
+
+ const u=upgrades.find(x=>x.id===id);
+ const level=g.upgrades[id];
+
+ if(level>=4){
+  notify("Level maksimal.");
+  return;
+ }
+
+ const cost=u.costs[level];
+
+ if(g.money<cost){
+  notify("Uang tidak cukup.");
+  return;
+ }
+
+ g.money-=cost;
+ g.expense+=cost;
+ g.upgrades[id]++;
+
+ log("Upgrade "+u.name+" ke level "+g.upgrades[id]+".");
+ notify("Upgrade berhasil!");
  render();
 }
+
+// ======================================
+// 7. KEGIATAN KAMPUS
+// ======================================
+
 function study(){
- if(activity()!=="free"){note("Belajar mandiri dilakukan pukul 13.00-18.00.");return}
- if(g.energy<10){note("Energi tidak cukup.");return}
- g.preparation+=10;g.energy-=10;
- log("Belajar mandiri untuk ujian.");
- note("+10 persiapan ujian");render();
+
+ if(activity()!=="free")return;
+
+ if(g.energy<10){
+  notify("Energi terlalu rendah.");
+  return;
+ }
+
+ g.preparation+=10;
+ g.energy-=10;
+
+ log("Belajar untuk persiapan ujian.");
+ notify("+10 persiapan ujian");
+
+ render();
 }
+
 function assignment(){
- if(activity()!=="free"){note("Kerjakan tugas pada waktu bebas.");return}
- if(g.energy<15){note("Energi tidak cukup.");return}
- g.energy-=15;g.preparation+=5;g.assignmentCount++;
- g.money+=5000;g.income+=5000;
- log("Menyelesaikan tugas freelance kampus, mendapat Rp5.000.");
+
+ if(activity()!=="free")return;
+
+ if(g.energy<15){
+  notify("Energi terlalu rendah.");
+  return;
+ }
+
+ g.energy-=15;
+ g.preparation+=5;
+ g.money+=5000;
+ g.income+=5000;
+
+ log("Menyelesaikan tugas freelance kampus, memperoleh Rp5.000.");
  render();
 }
+
 function rest(){
- if(activity()!=="free"){note("Belum waktu istirahat.");return}
+
+ if(activity()!=="free")return;
+
  g.energy=Math.min(100,g.energy+25);
- log("Istirahat siang.");render();
-}
-function sleepNow(){
- if(activity()!=="sleep"){note("Belum waktunya tidur.");return}
- g.hour=8;g.minute=0;g.day++;
- g.energy=100;g.water=100;g.open=true;
- g.order=null;g.classProgress=0;g.examStarted=false;
- log("Bangun tidur dan bersiap kuliah.");
- if(g.day%7===0)log("Hari ini adalah hari ujian kampus!");
- note("Selamat pagi! Hari baru dimulai.");
+
+ log("Beristirahat di kamar kos.");
  render();
 }
-function advanceTime(){
- let a=activity();
- if(a==="sleep"){sleepNow();return}
- if(a==="exam"&&!g.examDone){
-  note("Selesaikan ujian sebelum waktu berlalu.");return;
- }
- if(a==="class"&&g.classProgress<100){
-  g.energy=Math.max(0,g.energy-3);
- }
- if(a==="shop"&&!g.order)newCustomer();
- g.minute+=30;
- if(g.minute>=60){g.minute-=60;g.hour++}
- if(g.hour===13&&g.day%7===0)g.examDone=false;
- if(g.hour>=24){g.hour=0;g.minute=0;g.order=null}
- if(g.hour===18){g.order=null;newCustomer()}
- render();
-}
-function payTuition(){
- let remain=g.tuition-g.paid;
- if(g.money<remain){note("Uang belum cukup.");return}
- if(remain<=0){note("UKT sudah lunas!");return}
- g.money-=remain;g.paid+=remain;g.savings=g.paid;
- g.expense+=remain;log("UKT berhasil dibayar!");
- note("SELAMAT! UKT berhasil lunas!");render();
-}
+
+// ======================================
+// 8. UJIAN KAMPUS
+// ======================================
+
 function startExam(){
- if(activity()!=="exam"||g.examDone){note("Belum waktunya ujian.");return}
- if(g.examStarted)return;
- g.examStarted=true;g.examIndex=0;g.examScore=0;
- showQuestion();render();
+
+ if(activity()!=="exam" || g.examDone || g.examStarted)return;
+
+ g.examStarted=true;
+ g.examIndex=0;
+ g.examScore=0;
+
+ showQuestion();
+ render();
 }
+
 function showQuestion(){
+
  const q=questions[g.examIndex];
- if(!q){finishExam();return}
+
+ if(!q){
+  finishExam();
+  return;
+ }
+
  document.getElementById("examQuestion").innerHTML=
   "<b>"+(g.examIndex+1)+". "+q.q+"</b>"+
-  q.a.map((a,i)=>`<button class="choice" onclick="answer(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join("");
+  q.a.map((a,i)=>`
+   <button class="choice" onclick="answer(${i})">
+    ${String.fromCharCode(65+i)}. ${a}
+   </button>
+  `).join("");
 }
+
 function answer(i){
- if(!g.examStarted||g.examDone)return;
- if(i===questions[g.examIndex].correct)g.examScore++;
+
+ if(!g.examStarted || g.examDone)return;
+
+ if(i===questions[g.examIndex].correct){
+  g.examScore++;
+ }
+
  g.examIndex++;
- if(g.examIndex>=questions.length)finishExam();
- else showQuestion();
+
+ if(g.examIndex>=questions.length){
+  finishExam();
+ }else{
+  showQuestion();
+ }
+
+ save();
 }
+
 function finishExam(){
- let score=Math.round(g.examScore/questions.length*100);
+
+ const raw=Math.round(g.examScore/questions.length*100);
+ const bonus=Math.min(20,Math.floor(g.preparation/5));
+ const score=Math.min(100,raw+bonus);
+
  g.grade=Math.round((g.grade+score)/2);
  g.preparation=Math.max(0,g.preparation-20);
- g.examDone=true;g.examStarted=false;
+
+ g.examDone=true;
+ g.examStarted=false;
+ g.examResult=score;
+
  document.getElementById("examQuestion").innerHTML="";
  document.getElementById("examResult").innerHTML=
-  "<h2>Nilai ujian: "+score+"</h2><p>"+(score>=60?"Selamat, kamu lulus ujian!":"Kamu belum mencapai nilai kelulusan. Belajar lebih giat!")+"</p>";
- log("Mengikuti ujian kampus dengan nilai "+score+".");
- note("Ujian selesai! Nilai "+score);
+  "<h2>Nilai ujian: "+score+"</h2>"+
+  "<p>"+(score>=60?"Selamat! Kamu lulus.":"Kamu perlu belajar lebih giat.")+"</p>";
+
+ log("Mengikuti ujian kampus. Nilai: "+score+".");
+ notify("Ujian selesai! Nilai "+score);
  render();
 }
-function resetGame(){
- if(!confirm("Hapus seluruh progres permainan?"))return;
- g=structuredClone(initial);save();render();
+
+// ======================================
+// 9. KEUANGAN
+// ======================================
+
+function payTuition(){
+
+ const remaining=g.tuition-g.paid;
+
+ if(remaining<=0){
+  notify("UKT sudah lunas!");
+  return;
+ }
+
+ if(g.money<remaining){
+  notify("Saldo belum cukup untuk membayar UKT.");
+  return;
+ }
+
+ g.money-=remaining;
+ g.paid+=remaining;
+ g.savings=g.paid;
+ g.expense+=remaining;
+
+ log("UKT berhasil dibayar!");
+ notify("SELAMAT! UKT lunas!");
+ render();
 }
+
+// ======================================
+// 10. SISTEM WAKTU OTOMATIS
+// ======================================
+
+function tick(){
+
+ const old=activity();
+
+ // SATU DETIK NYATA = SATU MENIT GAME
+ g.minute++;
+
+ if(g.minute>=60){
+  g.minute=0;
+  g.hour++;
+ }
+
+ // KULIAH OTOMATIS
+ if(old==="class"){
+
+  if(g.minute===0){
+   g.classProgress=Math.min(100,g.classProgress+20);
+   g.preparation+=2;
+   g.attendance++;
+   g.energy=Math.max(0,g.energy-2);
+
+   if(g.hour===13){
+    log("Perkuliahan hari ini selesai.");
+    notify("Kuliah selesai! Waktu pribadi dimulai.");
+   }
+  }
+ }
+
+ // UJIAN
+ if(old==="exam"){
+
+  if(g.minute===0 && g.hour===13){
+   if(!g.examDone){
+    log("Waktu ujian berakhir.");
+    g.examStarted=false;
+    g.examDone=true;
+    g.examResult=0;
+    g.grade=Math.round(g.grade/2);
+    document.getElementById("examQuestion").innerHTML="";
+    document.getElementById("examResult").innerHTML="<h2>Waktu ujian habis!</h2>";
+   }
+  }
+ }
+
+ // TIDUR OTOMATIS
+ if(old==="sleep"){
+
+  g.energy=Math.min(100,g.energy+13);
+
+  if(g.hour>=8){
+
+   g.hour=8;
+   g.minute=0;
+
+   g.day++;
+   g.energy=100;
+   g.water=100;
+   g.order=null;
+   g.classProgress=0;
+   g.examStarted=false;
+
+   if(g.day%7===0){
+    g.examDone=false;
+    g.examScore=0;
+    g.examResult=null;
+    g.examIndex=0;
+    document.getElementById("examResult").innerHTML="";
+   }
+
+   log("Bangun pagi. Hari baru dimulai.");
+   notify("Selamat pagi! Saatnya memulai aktivitas.");
+  }
+ }
+
+ // PELANGGAN OTOMATIS SAAT WARKOP BUKA
+ if(activity()==="shop" && !g.order){
+  newCustomer();
+ }
+
+ // UPDATE TAMPILAN
+ render();
+}
+
+// ======================================
+// 11. PERCEPAT WAKTU SAAT BEBAS
+// ======================================
+
+function fastForward(){
+
+ if(activity()!=="free"){
+  notify("Percepatan waktu hanya tersedia saat waktu bebas.");
+  return;
+ }
+
+ for(let i=0;i<30;i++){
+  tickWithoutRender();
+ }
+
+ render();
+}
+
+function tickWithoutRender(){
+
+ g.minute++;
+
+ if(g.minute>=60){
+  g.minute=0;
+  g.hour++;
+ }
+
+ if(g.hour>=24){
+  g.hour=0;
+  g.minute=0;
+ }
+
+}
+
+// ======================================
+// 12. RESET
+// ======================================
+
+function resetGame(){
+
+ if(!confirm("Hapus semua progres permainan?"))return;
+
+ g=structuredClone(initial);
+ save();
+ render();
+ notify("Permainan baru dimulai.");
+}
+
+// ======================================
+// 13. TAMPILAN PERMAINAN
+// ======================================
+
 function render(){
- let a=activity();
- const scene=document.getElementById("scene");
- scene.className="scene "+(a==="class"||a==="exam"?"classroom":a==="free"?"room":a==="sleep"?"sleep":"night");
+
+ const a=activity();
+
  const config={
-  shop:["☕ WARKOP KAMPUS","☕ 🪑 🏮","Malam yang panjang, pelanggan mulai berdatangan."],
-  class:["🎓 RUANG PERKULIAHAN","🧑‍🎓 📚 👨‍🏫","Dosen sedang mengajar di depan kelas."],
-  exam:["📝 RUANG UJIAN","🧑‍🎓 📝 🪑","Suasana ujian berlangsung dengan tenang."],
-  free:["🏠 KAMAR KOS MAHASISWA","🧑‍🎓 📖 💻","Waktunya mengurus kehidupan dan tugas kuliah."],
-  sleep:["🌙 WAKTU ISTIRAHAT","🛏️ 😴 🌙","Mahasiswa tertidur setelah hari yang melelahkan."]
+  shop:{
+   title:"☕ WARKOP KAMPUS",
+   visual:"☕ 🪑 🏮",
+   caption:"Malam panjang mencari uang UKT",
+   story:"Malam telah tiba. Warkop kecilmu mulai didatangi pelanggan. Layani mereka dengan baik dan kumpulkan uang semester.",
+   className:"shop"
+  },
+  class:{
+   title:"🎓 RUANG PERKULIAHAN",
+   visual:"🧑‍🎓 📚 👨‍🏫",
+   caption:"Dosen sedang menjelaskan materi",
+   story:"Kamu tetap harus menjalani kuliah meskipun semalam bekerja. Pendidikan adalah alasan utama perjuanganmu.",
+   className:"class"
+  },
+  exam:{
+   title:"📝 RUANG UJIAN",
+   visual:"🧑‍🎓 📝 🪑",
+   caption:"Suasana ujian kampus",
+   story:"Hari ujian telah tiba. Inilah saatnya membuktikan hasil belajarmu.",
+   className:"exam"
+  },
+  free:{
+   title:"🏠 KAMAR KOS",
+   visual:"🧑‍🎓 📖 💻",
+   caption:"Waktu pribadi mahasiswa",
+   story:"Kuliah selesai. Gunakan waktu untuk belajar, mengerjakan tugas, membeli stok, atau beristirahat.",
+   className:"free"
+  },
+  sleep:{
+   title:"🌙 WAKTU TIDUR",
+   visual:"🛏️ 😴 🌙",
+   caption:"Mahasiswa beristirahat",
+   story:"Tubuhmu membutuhkan istirahat setelah kuliah dan bekerja. Tidur sampai pagi untuk memulihkan energi.",
+   className:"sleep"
+  }
  }[a];
- document.getElementById("sceneTitle").textContent=config[0];
- document.getElementById("visual").textContent=config[1];
- document.getElementById("caption").textContent=config[2];
 
- document.getElementById("story").textContent=
- a==="shop"?"Malam telah tiba. Kamu membuka warkop untuk mengumpulkan uang pembayaran semester. Setiap gelas kopi membawa harapan baru.":
- a==="class"?"Kamu harus tetap kuliah meskipun semalam bekerja. Pendidikan adalah alasan utama kamu berjuang.":
- a==="exam"?"Hari ujian telah tiba. Inilah saatnya membuktikan hasil belajarmu. Persiapkan diri dan kerjakan soal dengan baik.":
- a==="free"?"Kuliah selesai. Sebelum membuka warkop malam nanti, manfaatkan waktu untuk belajar, menyelesaikan tugas, atau beristirahat.":
- "Hari yang melelahkan telah berlalu. Istirahatlah. Besok kamu harus kembali kuliah dan berjuang.";
+ document.getElementById("scene").className="scene "+config.className;
+ document.getElementById("sceneTitle").textContent=config.title;
+ document.getElementById("visual").textContent=config.visual;
+ document.getElementById("caption").textContent=config.caption;
+ document.getElementById("story").textContent=config.story;
 
- document.getElementById("activityName").textContent=config[0];
+ document.getElementById("activityName").textContent=config.title;
  document.getElementById("activityStatus").textContent=
- a==="shop"?"WARKOP BUKA":a==="class"?"KULIAH":a==="exam"?"UJIAN":a==="free"?"WAKTU BEBAS":"TIDUR";
- ["warungUI","classUI","freeUI","sleepUI","examUI"].forEach(x=>document.getElementById(x).style.display="none");
- document.getElementById(
-  {shop:"warungUI",class:"classUI",free:"freeUI",sleep:"sleepUI",exam:"examUI"}[a]
- ).style.display="block";
+  a==="shop"?"WARKOP BUKA":
+  a==="class"?"KULIAH":
+  a==="exam"?"UJIAN":
+  a==="free"?"WAKTU BEBAS":"TIDUR";
 
- document.getElementById("clock").textContent=String(g.hour).padStart(2,"0")+":"+String(g.minute).padStart(2,"0");
- document.getElementById("timeText").textContent=document.getElementById("clock").textContent;
+ ["shopUI","classUI","freeUI","sleepUI","examUI"].forEach(id=>{
+  document.getElementById(id).style.display="none";
+ });
+
+ const ui={
+  shop:"shopUI",class:"classUI",exam:"examUI",
+  free:"freeUI",sleep:"sleepUI"
+ };
+
+ document.getElementById(ui[a]).style.display="block";
+
+ // JAM DAN STATUS
+ const time=String(g.hour).padStart(2,"0")+":"+
+ String(g.minute).padStart(2,"0");
+
+ document.getElementById("clock").textContent=time;
+ document.getElementById("timeText").textContent=time;
  document.getElementById("money").textContent=money(g.money);
  document.getElementById("day").textContent=g.day;
  document.getElementById("energy").textContent=g.energy+"%";
 
- document.getElementById("products").innerHTML=products.map(p=>{
-  let selected=g.order&&g.order.product===p.id;
-  let available=Object.keys(p.recipe).every(k=>g.inventory[k]>=p.recipe[k])&&g.water>=p.water;
-  let locked=p.id==="egg"&&g.upgrades.stove<2;
-  return `<button class="item" onclick="serve('${p.id}')" ${!selected||!available||locked?"disabled":""}>
-  <span>${p.emoji}</span><strong>${p.name}</strong><small>${money(p.price)}</small></button>`;
- }).join("");
- document.getElementById("avatar").textContent=g.order?g.order.face:"☕";
- document.getElementById("customerType").textContent=g.order?g.order.name:"Menunggu pelanggan";
- document.getElementById("order").textContent=g.order?"Pesanan: "+products.find(p=>p.id===g.order.product).name:"Belum ada pesanan";
- document.getElementById("customerNote").textContent=g.order?"Silakan buat pesanan.":"Pelanggan belum datang.";
+ document.getElementById("weather").textContent=
+  a==="shop"?"🌙":a==="class"?"☀️":
+  a==="exam"?"📚":a==="free"?"🌤️":"🌙";
 
- document.getElementById("equipment").textContent="Kompor Lv."+g.upgrades.stove+" | Termos Lv."+g.upgrades.thermos;
- document.getElementById("water").textContent=g.water;
- document.getElementById("waterBar").style.width=Math.min(100,g.water/(100+(g.upgrades.thermos-1)*100)*100)+"%";
+ // TAMPILAN PELANGGAN DAN BAHAN
+ if(g.order){
 
- document.getElementById("subject").textContent=subjects[(g.day-1)%subjects.length];
- document.getElementById("attendance").textContent=g.classProgress+"%";
- document.getElementById("attendanceBar").style.width=g.classProgress+"%";
- document.getElementById("lectureText").textContent=g.classProgress>=100?"Materi hari ini telah selesai.": "Dosen menjelaskan materi. Ikuti perkuliahan untuk meningkatkan pemahaman.";
- document.getElementById("examDescription").textContent=g.examDone?"Ujian hari ini telah selesai.":g.examStarted?"Jawab pertanyaan dengan benar.":"Hari ujian telah tiba! Tekan tombol mulai untuk mengerjakan soal.";
- if(!g.examStarted&&!g.examDone)document.getElementById("examQuestion").innerHTML='<button class="action" onclick="startExam()">Mulai ujian</button>';
- if(g.examDone&&!g.examStarted&& !document.getElementById("examResult").innerHTML.includes("Nilai ujian"))document.getElementById("examResult").innerHTML="<p>Ujian telah diselesaikan.</p>";
+  const p=products.find(x=>x.id===g.order.product);
 
- document.getElementById("inventory").innerHTML=Object.entries(items).map(([id,v])=>
- `<div class="item"><span>${v[1]}</span><strong>${v[0]}</strong><small>Stok: ${g.inventory[id]}</small></div>`).join("");
- document.getElementById("shop").innerHTML=Object.entries(items).map(([id,v])=>
- `<div class="row" style="font-size:12px;margin:10px 0"><span>${v[1]} ${v[0]} × 5</span><button class="action" style="width:auto;margin:0" onclick="buyStock('${id}')">${money(v[2]*5)}</button></div>`).join("");
- document.getElementById("upgradeList").innerHTML=upgrades.map(u=>{
- let lv=g.upgrades[u.id],cost=u.costs[lv]||0;
- return `<div class="card"><div class="row"><b>${u.emoji} ${u.name}</b><b>Lv.${lv}/4</b></div><p style="font-size:12px">${u.desc}</p><div class="bar"><div class="fill" style="width:${lv*25}%"></div></div><button class="action" onclick="buyUpgrade('${u.id}')" ${lv>=4?"disabled":""}>${lv>=4?"LEVEL MAKSIMAL":"Upgrade "+money(cost)}</button></div>`;
- }).join("");
+  document.getElementById("avatar").textContent=g.order.face;
+  document.getElementById("customerType").textContent=g.order.name;
+  document.getElementById("order").textContent="Pesanan: "+p.name;
+  document.getElementById("customerNote").textContent="Silakan racik pesanan.";
 
+  const required=[...Object.keys(p.recipe),"water"];
+  const done=g.order.selected.length;
+
+  document.getElementById("recipeName").textContent=
+   p.name+" - "+money(p.price);
+
+  document.getElementById("recipeBar").style.width=
+   done/required.length*100+"%";
+
+  document.getElementById("recipeProgress").textContent=
+   done+" dari "+required.length+" bahan telah dimasukkan.";
+
+  document.getElementById("ingredients").innerHTML=
+   required.map(id=>{
+
+    const info=ingredientInfo[id];
+    const selected=g.order.selected.includes(id);
+    const unavailable=id==="water"?
+     g.water<p.water:g.inventory[id]<=0;
+
+    return `
+     <button class="item"
+      onclick="selectIngredient('${id}')"
+      ${selected||unavailable?"disabled":""}>
+      <span>${info[0]}</span>
+      <strong>${info[1]}</strong>
+      <small>${selected?"Sudah masuk":unavailable?"Stok habis":"Tambahkan"}</small>
+     </button>
+    `;
+   }).join("");
+
+ }else{
+  document.getElementById("order").textContent="Menunggu pelanggan...";
+  document.getElementById("ingredients").innerHTML="";
+ }
+
+ document.getElementById("equipment").textContent=
+  "Kompor Lv."+g.upgrades.stove+
+  " | Termos Lv."+g.upgrades.thermos;
+
+ const capacity=100+(g.upgrades.thermos-1)*100;
+
+ document.getElementById("water").textContent=g.water+"%";
+ document.getElementById("waterBar").style.width=
+  Math.min(100,g.water/capacity*100)+"%";
+
+ // KULIAH
+ document.getElementById("subject").textContent=
+  subjects[(g.day-1)%subjects.length];
+
+ document.getElementById("classProgress").textContent=
+  g.classProgress+"%";
+
+ document.getElementById("classBar").style.width=
+  g.classProgress+"%";
+
+ document.getElementById("lectureText").textContent=
+  "Dosen mengajar "+subjects[(g.day-1)%subjects.length]+
+  ". Perkuliahan berjalan otomatis.";
+
+ // TIDUR
+ document.getElementById("sleepEnergy").textContent=g.energy+"%";
+ document.getElementById("sleepBar").style.width=g.energy+"%";
+
+ // UJIAN
+ document.getElementById("examDescription").textContent=
+  g.examDone?"Ujian hari ini telah selesai.":
+  g.examStarted?"Jawab pertanyaan berikut dengan benar.":
+  "Ujian kampus dimulai. Tekan tombol untuk mengerjakan.";
+
+ if(!g.examStarted&&!g.examDone){
+  document.getElementById("examQuestion").innerHTML=
+   '<button class="action" onclick="startExam()">Mulai ujian</button>';
+ }
+
+ if(g.examDone&&!g.examStarted){
+  document.getElementById("examResult").innerHTML=
+   "<h3>Nilai ujian: "+(g.examResult??0)+"</h3>";
+ }
+
+ document.getElementById("fastButton").style.display=
+  a==="free"?"block":"none";
+
+ // STOK
+ document.getElementById("inventory").innerHTML=
+  Object.entries(items).map(([id,v])=>`
+   <div class="item">
+    <span>${v[1]}</span>
+    <strong>${v[0]}</strong>
+    <small>Stok: ${g.inventory[id]}</small>
+   </div>
+  `).join("");
+
+ document.getElementById("shop").innerHTML=
+  Object.entries(items).map(([id,v])=>`
+   <div class="row" style="margin:10px 0;font-size:12px">
+    <span>${v[1]} ${v[0]} × 5</span>
+    <button class="action" style="width:auto;margin:0"
+     onclick="buyStock('${id}')">
+     ${money(v[2]*5)}
+    </button>
+   </div>
+  `).join("");
+
+ // UPGRADE
+ document.getElementById("upgradeList").innerHTML=
+  upgrades.map(u=>{
+   const lv=g.upgrades[u.id];
+   const cost=u.costs[lv]||0;
+
+   return `
+    <div class="card">
+     <div class="row">
+      <b>${u.emoji} ${u.name}</b>
+      <b>Lv.${lv}/4</b>
+     </div>
+     <p class="small">${u.desc}</p>
+     <div class="bar"><div class="fill" style="width:${lv*25}%"></div></div>
+     <button class="action"
+      onclick="buyUpgrade('${u.id}')"
+      ${lv>=4?"disabled":""}>
+      ${lv>=4?"LEVEL MAKSIMAL":"Upgrade "+money(cost)}
+     </button>
+    </div>
+   `;
+  }).join("");
+
+ // AKADEMIK
  document.getElementById("grade").textContent=g.grade;
  document.getElementById("gradeBar").style.width=g.grade+"%";
  document.getElementById("preparation").textContent=g.preparation;
  document.getElementById("prepBar").style.width=Math.min(100,g.preparation)+"%";
  document.getElementById("attendanceTotal").textContent=g.attendance;
- document.getElementById("tuitionText").textContent=money(g.paid)+" / "+money(g.tuition);
- document.getElementById("tuitionBar").style.width=Math.min(100,g.paid/g.tuition*100)+"%";
- document.getElementById("tuitionPercent").textContent=Math.floor(g.paid/g.tuition*100)+"% terkumpul";
+
+ // KEUANGAN
+ document.getElementById("tuitionText").textContent=
+  money(g.paid)+" / "+money(g.tuition);
+
+ document.getElementById("tuitionBar").style.width=
+  Math.min(100,g.paid/g.tuition*100)+"%";
+
+ document.getElementById("tuitionPercent").textContent=
+  Math.floor(g.paid/g.tuition*100)+"% terkumpul";
+
  document.getElementById("balance").textContent=money(g.money);
  document.getElementById("savings").textContent=money(g.savings);
  document.getElementById("income").textContent=money(g.income);
  document.getElementById("expense").textContent=money(g.expense);
- document.getElementById("logs").innerHTML=g.logs.map(x=>"• "+x).join("<br>");
+
+ document.getElementById("logs").innerHTML=
+  g.logs.map(x=>"• "+x).join("<br>");
+
  save();
 }
+
+// ======================================
+// 14. MEMULAI GAME
+// ======================================
+
+// Pastikan data lama memiliki seluruh properti V3.
+for(const key in initial){
+ if(g[key]===undefined)g[key]=structuredClone(initial[key]);
+}
+
+if(activity()==="shop"&&!g.order)newCustomer();
+
 render();
+
+// WAKTU BERJALAN OTOMATIS
+setInterval(tick,1000);
+
 </script>
 </body>
 </html>
